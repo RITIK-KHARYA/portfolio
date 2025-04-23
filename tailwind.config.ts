@@ -52,8 +52,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        poppins: ["var(--font-poppins)"],
+        geist: ["var(--font-geist-mono)", "monospace"],
       },
+
       animation: {
         move: "move 5s linear infinite",
       },
