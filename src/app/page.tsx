@@ -5,12 +5,11 @@ import { MapPin, Building } from "lucide-react";
 import { ScrambleText } from "@/components/scramble-text";
 import Image from "next/image";
 import { url } from "inspector";
+import Cards from "@/components/cards";
 
 export default function Home() {
   return (
-    <div
-      className="min-h-screen bg-transparent text-white p-8 max-w-3xl mx-auto"
-    >
+    <div className="min-h-screen bg-transparent text-white p-8 max-w-3xl mx-auto">
       <nav className="flex space-x-4 mb-12 text-gray-400">
         <Link href="/" className="hover:text-white transition-colors">
           [h] home
@@ -51,9 +50,9 @@ export default function Home() {
 
         <p className="text-gray-300 mb-12 leading-relaxed">
           i'm a 19 y/o cs undergrad student. i love building things and solving
-          problems. i enjoy language design, theoretical computer science and i
-          live on the terminal. if i'm not coding, i'm probably doing cardistry,
-          watching movies or obsessing over mechanical keyboards.
+          problems. i enjoy building cool websites, theoretical computer science
+          and i live on the terminal. if i'm not coding, i'm probably doing
+          monkeytype, watching movies or stalking some designers 🤠.
         </p>
 
         <section className="mb-12">
@@ -99,22 +98,12 @@ export default function Home() {
             <span className="text-red-500">*</span> projects
           </h2>
 
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold">create-t3-app</h3>
-            <p className="text-gray-400 text-sm mb-1">creator and maintainer</p>
-            <p className="text-gray-300">
-              open-source project for initializing full-stack next.js apps. 24k+
-              stars, 200+ contributors
-            </p>
-          </div>
-
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold">mini-git</h3>
-            <p className="text-gray-400 text-sm mb-1">creator</p>
-            <p className="text-gray-300">
-              a minimal git implementation in rust to learn about git internals
-            </p>
-          </div>
+          <Cards
+            GithubLinK="https://github.com/ritik-kharya/leapflow"
+            ProjectLink="https://leapflow.com"
+            ProjectName="leapflow"
+            ProjectDescription="building ai agents for automating repetitive tasks in existing software"
+          />
         </section>
       </main>
     </div>
