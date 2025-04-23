@@ -19,7 +19,7 @@ export default function Calendar({data}:{data:githubData}) {
       data={data.data}
       colorScheme="dark"
       totalCount={data.total}
-      hideColorLegend={true}
+      hideColorLegend={false}
       blockSize={9}
       eventHandlers={{ onMouseEnter: (e) => (activity) => setCurrent(activity),
       onMouseLeave: (e) => (activity) => {
