@@ -12,3 +12,7 @@ body {
   background: rgb(var(--background-rgb));
 }
 
+.react-activity-calendar__scroll-container::-webkit-scrollbar {
+  overflow-x: hidden;
+
+}

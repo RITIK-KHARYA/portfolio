@@ -1,13 +1,24 @@
-"use client";
-
-import Link from "next/link";
+  import Link from "next/link";
 import { MapPin, Building } from "lucide-react";
 import { ScrambleText } from "@/components/scramble-text";
 import Image from "next/image";
 import { url } from "inspector";
 import Cards from "@/components/cards";
+import Calendar from "@/components/Contribution";
+import { Activity } from "react-activity-calendar";
+export type githubData = {
+  total:number;
+  data : Activity[]
+}
+async function fetchData() {
+  const d = await fetch("http://localhost:3000/api/github");
 
-export default function Home() {
+  const data: githubData = await d.json();
+  return data;
+}
+export default async function Home() {
+   const data = await fetchData();
+   console.log(data);
   return (
     <div className="min-h-screen bg-transparent text-white p-8 max-w-3xl mx-auto">
       <nav className="flex space-x-4 mb-12 text-gray-400">
@@ -56,7 +67,7 @@ export default function Home() {
         </p>
 
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-4">
+          {/* <h2 className="text-xl font-bold mb-4">
             <span className="text-red-500">*</span> work
           </h2>
 
@@ -79,7 +90,9 @@ export default function Home() {
               leading engineering to build ai agents for automating repetitive
               tasks in existing software
             </p>
-          </div>
+          </div> */}
+          <Calendar  data={data} />
+
 
           <div className="mb-8">
             <h3 className="text-lg font-semibold">dimension</h3>
@@ -98,12 +111,32 @@ export default function Home() {
             <span className="text-red-500">*</span> projects
           </h2>
 
-          <Cards
-            GithubLinK="https://github.com/ritik-kharya/leapflow"
-            ProjectLink="https://leapflow.com"
-            ProjectName="leapflow"
-            ProjectDescription="building ai agents for automating repetitive tasks in existing software"
-          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Cards
+              GithubLinK="https://github.com/ritik-kharya/diarycover"
+              ProjectLink="https://diarycover.vercel.app"
+              ProjectName="Diarycover"
+              ProjectDescription="A microblogging website which allows you to share your thoughts and connect with people around world"
+            />
+            <Cards
+              GithubLinK="https://github.com/ritik-kharya/getty2.0"
+              ProjectLink="https://getty.vercel.app"
+              ProjectName="Getty"
+              ProjectDescription="A "
+            />
+            <Cards
+              GithubLinK="https://github.com/ritik-kharya/plura"
+              ProjectLink="https://Plura.pro"
+              ProjectName="Plura"
+              ProjectDescription="building ai agents for automating repetitive tasks in existing software"
+            />
+            <Cards
+              GithubLinK="https://github.com/plura-ai/docs"
+              ProjectLink="https://docs.plura.pro"
+              ProjectName="Plura-docs"
+              ProjectDescription="building ai agents for automating repetitive tasks in existing software"
+            />
+          </div>
         </section>
       </main>
     </div>

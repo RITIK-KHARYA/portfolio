@@ -20,7 +20,7 @@ export default function Cards({
   GithubLinK,
 }: CardsProps) {
   return (
-    <div className="w-72 h-48 border border-neutral-800 relative rounded-md p-4 shadow-md transition hover:shadow-red-500/20">
+    <div className="w-80 h-48 border bg-neutral-900 border-neutral-800 relative rounded-md p-4 shadow-md transition hover:shadow-red-500/20 ">
       {[
         "top-0 left-0",
         "top-0 right-0",
@@ -45,7 +45,10 @@ export default function Cards({
           >
             {ProjectName}
 
-            <MoveUpRight size={16} className="inline-flex ml-4 text-neutral-400 "/>
+            <MoveUpRight
+              size={16}
+              className="inline-flex ml-4 text-neutral-400 "
+            />
           </a>
           <p className="text-sm text-gray-400 mt-4">{ProjectDescription}</p>
         </div>
