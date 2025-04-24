@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import ScrollAnimation from "./scrollAnimation";
-import { GithubIcon, SquareArrowOutUpRight } from "lucide-react";
+import { ArrowUpRight, GithubIcon } from "lucide-react";
 
 const projects = [
   {
@@ -81,7 +81,7 @@ export default function Projects() {
                     href={project.liveLink}
                     className="px-4 py-2 bg-white rounded-none text-xs text-align-center text-black font-medium transition-colors"
                   >
-                    <SquareArrowOutUpRight className="mr-2 inline-block" />
+                    <ArrowUpRight className="mr-2 inline-block" />
                     Live Demo
                   </a>
                   <a

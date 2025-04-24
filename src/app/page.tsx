@@ -1,24 +1,25 @@
-  import Link from "next/link";
+import Link from "next/link";
 import { MapPin, Building } from "lucide-react";
 import { ScrambleText } from "@/components/scramble-text";
 import Image from "next/image";
-import { url } from "inspector";
 import Cards from "@/components/cards";
 import Calendar from "@/components/Contribution";
 import { Activity } from "react-activity-calendar";
 export type githubData = {
-  total:number;
-  data : Activity[]
-}
+  total: number;
+  data: Activity[];
+};
 async function fetchData() {
-  const d = await fetch("http://localhost:3000/api/github");
+  const d = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github`, {
+    cache: "default",
+  });
 
   const data: githubData = await d.json();
   return data;
 }
 export default async function Home() {
-   const data = await fetchData();
-   console.log(data);
+  const data = await fetchData();
+  console.log(data);
   return (
     <div className="min-h-screen bg-transparent text-white p-8 max-w-3xl mx-auto">
       <nav className="flex space-x-4 mb-12 text-gray-400">
@@ -63,36 +64,11 @@ export default async function Home() {
           i'm a 19 y/o cs undergrad student. i love building things and solving
           problems. i enjoy building cool websites, theoretical computer science
           and i live on the terminal. if i'm not coding, i'm probably doing
-          monkeytype, watching movies or stalking some designers 🤠.
+          monkeytype, watching movies or stalking over some designers 🤠.
         </p>
 
         <section className="mb-12">
-          {/* <h2 className="text-xl font-bold mb-4">
-            <span className="text-red-500">*</span> work
-          </h2>
-
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold">ENS labs</h3>
-            <p className="text-gray-400 text-sm mb-1">
-              software engineer (feb 2025 - present)
-            </p>
-            <p className="text-gray-300">
-              building a decentralized identity protocol as part of ENS labs
-            </p>
-          </div>
-
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold">leapflow</h3>
-            <p className="text-gray-400 text-sm mb-1">
-              co-founder and cto (may 2024 - present)
-            </p>
-            <p className="text-gray-300">
-              leading engineering to build ai agents for automating repetitive
-              tasks in existing software
-            </p>
-          </div> */}
-          <Calendar  data={data} />
-
+          <Calendar data={data} />
 
           <div className="mb-8">
             <h3 className="text-lg font-semibold">dimension</h3>
