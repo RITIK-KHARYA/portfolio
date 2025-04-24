@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
   if (!res.ok) return new Response("Failed to fetch activity", { status: 500 });
 
   const data2 = await res.json();
-  console.log(data2);
+
 
   const data = data2.contributions.map((activity: any) => ({
     date: activity.date,

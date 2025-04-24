@@ -19,7 +19,6 @@ async function fetchData() {
 }
 export default async function Home() {
   const data = await fetchData();
-  console.log(data);
   return (
     <div className="min-h-screen bg-transparent text-white p-8 max-w-3xl mx-auto">
       <nav className="flex space-x-4 mb-12 text-gray-400">
