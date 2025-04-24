@@ -5,6 +5,8 @@ import Image from "next/image";
 import Cards from "@/components/cards";
 import Calendar from "@/components/Contribution";
 import { Activity } from "react-activity-calendar";
+import { Marquee } from "@/components/magicui/marquee";
+import AnimateCard from "@/components/animate-card";
 export type githubData = {
   total: number;
   data: Activity[];
@@ -66,20 +68,7 @@ export default async function Home() {
           monkeytype, watching movies or stalking over some designers 🤠.
         </p>
 
-        <section className="mb-12">
-          <Calendar data={data} />
-
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold">dimension</h3>
-            <p className="text-gray-400 text-sm mb-1">
-              full-stack engineer (nov 2023 - jan 2024)
-            </p>
-            <p className="text-gray-300">
-              contributed to a large-scale t3 stack app. worked on real-time
-              presence and chat features
-            </p>
-          </div>
-        </section>
+        <AnimateCard />
 
         <section>
           <h2 className="text-xl font-bold mb-4">
@@ -97,19 +86,20 @@ export default async function Home() {
               GithubLinK="https://github.com/ritik-kharya/getty2.0"
               ProjectLink="https://getty.vercel.app"
               ProjectName="Getty"
-              ProjectDescription="A "
+              status="...Building"
+              ProjectDescription="Chatting website allows users to make friends and connect with people around the world"
             />
             <Cards
               GithubLinK="https://github.com/ritik-kharya/plura"
               ProjectLink="https://Plura.pro"
               ProjectName="Plura"
-              ProjectDescription="building ai agents for automating repetitive tasks in existing software"
+              ProjectDescription="Plura creates AI agents to automate tasks and interact consistently across platforms."
             />
             <Cards
               GithubLinK="https://github.com/plura-ai/docs"
               ProjectLink="https://docs.plura.pro"
               ProjectName="Plura-docs"
-              ProjectDescription="building ai agents for automating repetitive tasks in existing software"
+              ProjectDescription="Website related the documentations app for Plura & SDKs."
             />
           </div>
         </section>

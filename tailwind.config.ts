@@ -51,21 +51,24 @@ const config: Config = {
           "5": "hsl(var(--chart-5))",
         },
       },
+
       fontFamily: {
         geist: ["var(--font-geist-mono)", "monospace"],
       },
 
       animation: {
-        move: "move 5s linear infinite",
+        marquee: "marquee var(--duration, 10s) linear infinite",
+        "marquee-vertical":
+          "marquee-vertical var(--duration, 10s) linear infinite",
       },
       keyframes: {
-        move: {
-          "0%": {
-            transform: "translateX(-200px)",
-          },
-          "100%": {
-            transform: "translateX(200px)",
-          },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(calc(-100% - var(--gap)))" },
+        },
+        "marquee-vertical": {
+          from: { transform: "translateY(0)" },
+          to: { transform: "translateY(calc(-100% - var(--gap)))" },
         },
       },
       borderRadius: {

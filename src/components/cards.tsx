@@ -9,12 +9,14 @@ import {
 interface CardsProps {
   ProjectLink: string;
   ProjectName: string;
+  status?:string,
   ProjectDescription: string;
   GithubLinK: string;
 }
 
 export default function Cards({
   ProjectLink,
+  status,
   ProjectName,
   ProjectDescription,
   GithubLinK,
@@ -50,6 +52,11 @@ export default function Cards({
               className="inline-flex ml-4 text-neutral-400 "
             />
           </a>
+          <p className="text-orange-400 text-xs flex items-center justify-end ">
+            {
+              status
+            }
+          </p>
           <p className="text-sm text-gray-400 mt-4">{ProjectDescription}</p>
         </div>
 
