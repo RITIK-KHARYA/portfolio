@@ -5,7 +5,6 @@ import Image from "next/image";
 import Cards from "@/components/cards";
 import Calendar from "@/components/Contribution";
 import { Activity } from "react-activity-calendar";
-import { Marquee } from "@/components/magicui/marquee";
 import AnimateCard from "@/components/animate-card";
 export type githubData = {
   total: number;
@@ -68,9 +67,15 @@ export default async function Home() {
           monkeytype, watching movies or stalking over some designers 🤠.
         </p>
 
-        <AnimateCard />
+        <section className="mb-10">
+          <Calendar data={data} />
+        </section>
 
-        <section>
+        <section className="mb-10">
+          <AnimateCard />
+        </section>
+
+        <section className="">
           <h2 className="text-xl font-bold mb-4">
             <span className="text-red-500">*</span> projects
           </h2>

@@ -17,13 +17,11 @@ export async function GET(req: NextRequest) {
 
   const data2 = await res.json();
 
-
   const data = data2.contributions.map((activity: any) => ({
     date: activity.date,
     count: activity.count,
     level: activity.level,
-
   }));
 
-  return Response.json({total: data2.total["2024"], data});
+  return Response.json({ total: data2.total["2024"], data });
 }
