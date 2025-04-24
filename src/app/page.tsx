@@ -61,14 +61,14 @@ export default async function Home() {
         </div>
 
         <p className="text-gray-300 mb-12 leading-relaxed">
-          i'm a 19 y/o cs undergrad student. i love building things and solving
+          I'm a 19 y/o cs undergrad student. i love building things and solving
           problems. i enjoy building cool websites, theoretical computer science
           and i live on the terminal. if i'm not coding, i'm probably doing
           monkeytype, watching movies or stalking over some designers 🤠.
         </p>
 
         <section className="mb-10">
-          <Calendar data={data} />
+          <Calendar data={data}  />
         </section>
 
         <section className="mb-10">

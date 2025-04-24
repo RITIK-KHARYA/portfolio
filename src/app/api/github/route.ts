@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
   if (!username) return new Response("Missing username", { status: 400 });
 
   const res = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${username}?y=2024`,
+    `https://github-contributions-api.jogruber.de/v4/${username}?y=2025`,
     {
       next: { revalidate: ONE_DAY },
     }
@@ -22,6 +22,14 @@ export async function GET(req: NextRequest) {
     count: activity.count,
     level: activity.level,
   }));
+  let total = data2?.total || 0
+  if(!data.total){
+     total = data.reduce((acc: number, activity: { count: number }) => acc + activity.count, 0);
+  }
 
-  return Response.json({ total: data2.total["2024"], data });
+  
+  
+  if (!data) return new Response("Failed to fetch activity", { status: 500 });
+
+  return Response.json({ total, data });
 }
