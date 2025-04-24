@@ -5,11 +5,11 @@ import { ActivityCalendar } from "react-activity-calendar";
 
 
 
-export default function Calendar({data}:{data:githubData}) {
+export default function Calendar({data,total}:{data:githubData,total:number}) {
  const [current,setCurrent] = useState<{date:string,count:number} | null>(null)
  const text = useMemo(()=>{
   if (!current){
-    return `${data.total} contributions in 2025`
+    return `${total} contributions in 2025`
   }
   return `${current.count} contributions on ${current.date}`
  },[current])
@@ -17,9 +17,9 @@ export default function Calendar({data}:{data:githubData}) {
 
   return (
     <ActivityCalendar
-      data={data.data}
+      data={data.contributions}
       colorScheme="dark"
-      totalCount={data.total}
+      totalCount={total}
       hideColorLegend={false}
       blockSize={9}
       eventHandlers={{ onMouseEnter: (e) => (activity) => setCurrent(activity),

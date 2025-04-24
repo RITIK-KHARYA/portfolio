@@ -6,34 +6,22 @@ import Cards from "@/components/cards";
 import Calendar from "@/components/Contribution";
 import { Activity } from "react-activity-calendar";
 import AnimateCard from "@/components/animate-card";
+import Header from "@/components/Header";
 export type githubData = {
-  total: number;
-  data: Activity[];
+  contributions: Activity[];
 };
-async function fetchData() {
+async function fetchData(): Promise<{ data: githubData; total: number }> {
   const d = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github`, {
     cache: "no-store",
   });
-
-  const data: githubData = await d.json();
+  const data = await d.json();
   return data;
 }
 export default async function Home() {
   const data = await fetchData();
   return (
     <div className="min-h-screen bg-transparent text-white p-8 max-w-3xl mx-auto">
-      <nav className="flex space-x-4 mb-12 text-gray-400">
-        <Link href="/" className="hover:text-white transition-colors">
-          [h] home
-        </Link>
-        <Link href="/blog" className="hover:text-white transition-colors">
-          [b] blog
-        </Link>
-        <Link href="/projects" className="hover:text-white transition-colors">
-          [p] projects
-        </Link>
-      </nav>
-
+      <Header />
       <main>
         <div className="relative">
           <h1 className="text-4xl font-bold mb-4 animate-fade-in text-white">
@@ -68,7 +56,7 @@ export default async function Home() {
         </p>
 
         <section className="mb-10">
-          <Calendar data={data}  />
+          <Calendar data={data.data} total={data.total} />
         </section>
 
         <section className="mb-10">
