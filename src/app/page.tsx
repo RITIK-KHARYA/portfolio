@@ -70,13 +70,13 @@ export default async function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Cards
-              GithubLinK="https://github.com/ritik-kharya/diarycover"
+              GithubLinK="https://github.com/RITIK-KHARYA/diary"
               ProjectLink="https://diarycover.vercel.app"
               ProjectName="Diarycover"
               ProjectDescription="A microblogging website which allows you to share your thoughts and connect with people around world"
             />
             <Cards
-              GithubLinK="https://github.com/ritik-kharya/getty2.0"
+              GithubLinK="https://github.com/RITIK-KHARYA/getty-2.O-"
               ProjectLink="https://getty.vercel.app"
               ProjectName="Getty"
               status="...Building"
