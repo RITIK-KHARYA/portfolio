@@ -9,6 +9,7 @@ import AnimateCard from "@/components/animate-card";
 import Header from "@/components/Header";
 import { ProjectSwitchTabs } from "@/components/projectSwitchTabs";
 import TimeCard from "@/components/TimeCard";
+import BlogSection from "@/components/blogsection";
 export type githubData = {
   contributions: Activity[];
 };
@@ -39,7 +40,7 @@ export default async function Home() {
             <div className=" items-center space-x-1 text-gray-400 mb-8 inline-flex ">
               <Timer size={16} />
               <span>
-             <TimeCard/>
+                <TimeCard />
               </span>
             </div>{" "}
           </div>
@@ -67,16 +68,20 @@ export default async function Home() {
           <AnimateCard />
         </section>
 
-        <section className="">
+        <section className="mb-10">
           <h2 className="text-xl font-bold mb-4 flex items-center justify-between">
-            {/* <div>
-              <span className="text-red-500">*</span> projects
-            </div>   */}
-
-           <ProjectSwitchTabs/>
+            <ProjectSwitchTabs />
           </h2>
-
-
+        </section>
+        <section className="mb-10">
+          <h2 className="text-2xl font-bold">
+            <span className="text-red-500 mx-2">*</span>
+            Blogs
+          </h2>
+          <p className="text-xs text-neutral-300 mb-4 p-4 ">I blogs about things that interest me more like learning new things, experencies, travelling, thoughts on designs and optimisations, and more.</p>
+          <div className="px-4">
+            <BlogSection />
+          </div>
         </section>
       </main>
     </div>
