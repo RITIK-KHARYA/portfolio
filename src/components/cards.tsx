@@ -52,7 +52,7 @@ export default function Cards({
               className="inline-flex ml-4 text-neutral-400 "
             />
           </a>
-          <p className="text-orange-400 text-xs flex items-center justify-end ">
+          <p className="text-orange-400 text-xs flex items-center justify-end animate-pulse ">
             {
               status
             }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Building } from "lucide-react";
+import { MapPin, Building, Timer } from "lucide-react";
 import { ScrambleText } from "@/components/scramble-text";
 import Image from "next/image";
 import Cards from "@/components/cards";
@@ -7,6 +7,8 @@ import Calendar from "@/components/Contribution";
 import { Activity } from "react-activity-calendar";
 import AnimateCard from "@/components/animate-card";
 import Header from "@/components/Header";
+import { ProjectSwitchTabs } from "@/components/projectSwitchTabs";
+import TimeCard from "@/components/TimeCard";
 export type githubData = {
   contributions: Activity[];
 };
@@ -35,8 +37,10 @@ export default async function Home() {
               <span>delhi, india</span>
             </div>
             <div className=" items-center space-x-1 text-gray-400 mb-8 inline-flex ">
-              <Building size={16} />
-              <span>co-founder and cto @leapflow</span>
+              <Timer size={16} />
+              <span>
+             <TimeCard/>
+              </span>
             </div>{" "}
           </div>
           <Image
@@ -64,37 +68,15 @@ export default async function Home() {
         </section>
 
         <section className="">
-          <h2 className="text-xl font-bold mb-4">
-            <span className="text-red-500">*</span> projects
+          <h2 className="text-xl font-bold mb-4 flex items-center justify-between">
+            {/* <div>
+              <span className="text-red-500">*</span> projects
+            </div>   */}
+
+           <ProjectSwitchTabs/>
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Cards
-              GithubLinK="https://github.com/RITIK-KHARYA/diary"
-              ProjectLink="https://diarycover.vercel.app"
-              ProjectName="Diarycover"
-              ProjectDescription="A microblogging website which allows you to share your thoughts and connect with people around world"
-            />
-            <Cards
-              GithubLinK="https://github.com/RITIK-KHARYA/getty-2.O-"
-              ProjectLink="https://getty.vercel.app"
-              ProjectName="Getty"
-              status="...Building"
-              ProjectDescription="Chatting website allows users to make friends and connect with people around the world"
-            />
-            <Cards
-              GithubLinK="https://github.com/ritik-kharya/plura"
-              ProjectLink="https://Plura.pro"
-              ProjectName="Plura"
-              ProjectDescription="Plura creates AI agents to automate tasks and interact consistently across platforms."
-            />
-            <Cards
-              GithubLinK="https://github.com/plura-ai/docs"
-              ProjectLink="https://docs.plura.pro"
-              ProjectName="Plura-docs"
-              ProjectDescription="Website related the documentations app for Plura & SDKs."
-            />
-          </div>
+
         </section>
       </main>
     </div>
