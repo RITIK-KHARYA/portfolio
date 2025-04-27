@@ -8,7 +8,7 @@ import { Instagram } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-transparent py-8 px-4 md:px-8 relative overflow-hidden mt-7 text-sm text-gray-400">
+    <footer className="w-1/2 bg-transparent py-8    md:px-8 relative  text-sm text-gray-400 mx-auto">
       <div className="space-y-2 gap-y-2 mb-2 text-sm">
         <TextAnimate>connect with me?</TextAnimate>
       </div>
@@ -49,16 +49,6 @@ export default function Footer() {
             <Instagram className="w-6 h-6 -mx-1" />
           </a>
         </div>
-      </div>
-      <div className="absolute inset-0 flex items-center justify-end overflow-hidden">
-        <h2
-          className="font-bold leading-none pr-10"
-          style={{ fontFamily: "'Geist Mono', monospace" }}
-        >
-          <HyperText className="md:text-[50px] text-neutral-300">
-            Ritik
-          </HyperText>
-        </h2>
       </div>
     </footer>
   );

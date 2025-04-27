@@ -25,14 +25,23 @@ export default function Header() {
 
   return (
     <nav className="flex space-x-4 mb-12 text-gray-400">
-      <Link href="/" className="hover:text-white transition-colors">
-        [h] home
+      <Link href="/" className="hover:text-white transition-colors group  ">
+        <span className="text-neutral-700 group-hover:text-neutral-500">[</span>
+        h
+        <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
+        home
       </Link>
-      <Link href="/blog" className="hover:text-white transition-colors">
-        [b] blog
+      <Link href="/projects" className="hover:text-white transition-colors group  ">
+        <span className="text-neutral-700 group-hover:text-neutral-500">[</span>
+        p
+        <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
+        projects
       </Link>
-      <Link href="/projects" className="hover:text-white transition-colors">
-        [p] projects
+      <Link href="/blogs" className="hover:text-white transition-colors group  ">
+        <span className="text-neutral-700 group-hover:text-neutral-500">[</span>
+        b
+        <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
+        blogs
       </Link>
     </nav>
   );

@@ -22,7 +22,7 @@ export default function Cards({
   GithubLinK,
 }: CardsProps) {
   return (
-    <div className="w-80 h-48 border bg-neutral-900 border-neutral-800 relative rounded-md p-4 shadow-md transition hover:shadow-red-500/20 ">
+    <div className="w-[22rem] h-48 border bg-neutral-900 border-neutral-800 relative rounded-md p-4 shadow-md transition hover:shadow-neutral-800/20 group ">
       {[
         "top-0 left-0",
         "top-0 right-0",
@@ -31,7 +31,7 @@ export default function Cards({
       ].map((pos, idx) => (
         <div
           key={idx}
-          className={`absolute w-2 h-2 border-red-500 ${pos} ${
+          className={`absolute w-2 h-2 border-neutral-700 group-hover:border-neutral-500 ${pos} ${
             pos.includes("top") ? "border-t" : "border-b"
           } ${pos.includes("left") ? "border-l" : "border-r"}`}
         />

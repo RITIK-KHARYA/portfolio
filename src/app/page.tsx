@@ -79,20 +79,20 @@ export default async function Home() {
         </section>
 
         <section className="mb-10">
-          <h2 className="text-xl sm:text-2xl font-bold">
-            <span className="text-red-500 mx-2">*</span>
+          <h2 className="text-xl sm:text-2xl font-bold flex gap-x-2">
+            <span className="text-neutral-300 ">*</span>
             Blogs
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-300 mb-4 p-2 sm:p-4">
+          <p className="text-xs sm:text-sm text-neutral-300 mb-4  sm:p-4">
             I blogs about things that interest me more like learning new things,
             experencies, travelling, thoughts on designs and optimisations, and
             more.
           </p>
-          <div className="px-2 sm:px-4">
+          <div className="px-2 ">
             <BlogSection />
           </div>
         </section>
-        <ScheduleCallButton />
+     
       </main>
     </div>
   );

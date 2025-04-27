@@ -29,7 +29,7 @@ export default function Calendar({data,total}:{data:githubData,total:number}) {
       labels={{
         totalCount: text,
       }}
-      style={{ overflowX: "hidden", padding: "1rem" }}
+      style={{ overflowX: "hidden" }}
     />
   );
 }
