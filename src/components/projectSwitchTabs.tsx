@@ -9,13 +9,13 @@ export function ProjectSwitchTabs() {
     <Tabs defaultValue="My Work" className="w-full">
       {/* Header + Triggers in one row */}
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-semibold">
-          <span className="text-red-500 mx-2">*</span>
+        <h2 className="sm:text-2xl text-xl font-semibold">
+          <span className="text-red-500 mx-2 text-sm md:text-2xl">*</span>
           Projects
         </h2>
         <TabsList className="flex items-center justify-center grid-cols-2 w-[200px] text-center  border-neutral-600 border">
-          <TabsTrigger value="My Work">My Work</TabsTrigger>
-          <TabsTrigger value="Client Work">Client Work</TabsTrigger>
+          <TabsTrigger value="My Work" className="text-xs">My Work</TabsTrigger>
+          <TabsTrigger value="Client Work" className="text-xs">Client Work</TabsTrigger>
         </TabsList>
       </div>
 

@@ -20,6 +20,13 @@ export default function Projects() {
       status: "...Building",
     },
     {
+      ProjectName: "YouthSpire",
+      ProjectDescription:
+        " A community platform tailored for young individuals passionate about Web3 and Blockchain technologies, Developed the community section",
+      GithubLink: "https://github.com/ritik-kharya/youthspire",
+      ProjectLink: "https://youthspire.in",
+    },
+    {
       ProjectName: "Plura",
       ProjectDescription:
         "Plura creates AI agents to automate tasks and interact consistently across platforms.",

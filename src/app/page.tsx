@@ -10,6 +10,7 @@ import Header from "@/components/Header";
 import { ProjectSwitchTabs } from "@/components/projectSwitchTabs";
 import TimeCard from "@/components/TimeCard";
 import BlogSection from "@/components/blogsection";
+import { ScheduleCallButton } from "@/components/calButton";
 
 export type githubData = {
   contributions: Activity[];
@@ -84,12 +85,14 @@ export default async function Home() {
           </h2>
           <p className="text-xs sm:text-sm text-neutral-300 mb-4 p-2 sm:p-4">
             I blogs about things that interest me more like learning new things,
-            experencies, travelling, thoughts on designs and optimisations, and more.
+            experencies, travelling, thoughts on designs and optimisations, and
+            more.
           </p>
           <div className="px-2 sm:px-4">
             <BlogSection />
           </div>
         </section>
+        <ScheduleCallButton />
       </main>
     </div>
   );
