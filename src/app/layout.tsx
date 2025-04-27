@@ -39,7 +39,7 @@ export default function RootLayout({
         className={`${geist.className} min-h-screen bg-no-repeat bg-cover bg-center`}
         suppressHydrationWarning
         style={{
-          backgroundImage: 'url("/back2.png")',
+          backgroundImage: 'url("/back4.png")',
           backgroundAttachment: "fixed",
         }}
       >
