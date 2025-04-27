@@ -8,11 +8,11 @@ import { Instagram } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-1/2 bg-transparent py-8    md:px-8 relative  text-sm text-gray-400 mx-auto">
-      <div className="space-y-2 gap-y-2 mb-2 text-sm">
+    <footer className="w-1/2 bg-transparent py-8 sm:mx-auto   md:px-8 relative  text-sm text-gray-400 mx-auto">
+      <div className="space-y-2 gap-y-2 mb-2 text-sm flex items-center justify-center md:block">
         <TextAnimate>connect with me?</TextAnimate>
       </div>
-      <div className="container mx-auto flex flex-row items-center md:flex-row justify-between">
+      <div className="container mx-auto flex flex-row items-center md:flex-row justify-center md:block">
         <div className="flex flex-row sm:flex gap-4 z-10 mb-4 sm:mb-0 justify-center sm:justify-start">
           <a
             href="https://github.com/ritik-kharya"
