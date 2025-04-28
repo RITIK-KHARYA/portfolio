@@ -22,9 +22,13 @@ import ReactQuery from "./logos/tanstack";
 import TypeScript from "./logos/ts";
 import Turborepo from "./logos/turbo";
 import { Marquee } from "./magicui/marquee";
+import Vite from "./logos/vite";
+import Vercel from "./logos/vercel";
+import Clerk from "./logos/clerk";
 
 const techs = [
   { name: "C++", image: C },
+  { name: "Clerk", image: Clerk },
   { name: "CSS", image: CSS },
   { name: "Express", image: Expressjs },
   { name: "Git", image: Git },
@@ -44,6 +48,8 @@ const techs = [
   { name: "TanStack", image: ReactQuery },
   { name: "TypeScript", image: TypeScript },
   { name: "TurboRepo", image: Turborepo },
+  { name: "Vite", image: Vite },
+  { name: "Vercel", image: Vercel },
 ];
 
 export default function AnimateCard() {
