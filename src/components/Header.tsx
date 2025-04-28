@@ -37,7 +37,7 @@ export default function Header() {
         <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
         projects
       </Link>
-      <Link href="/blogs" className="hover:text-white transition-colors group  ">
+      <Link href="/blog" className="hover:text-white transition-colors group  ">
         <span className="text-neutral-700 group-hover:text-neutral-500">[</span>
         b
         <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
