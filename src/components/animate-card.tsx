@@ -52,7 +52,7 @@ export default function AnimateCard() {
 
   return (
     <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
-      <Marquee pauseOnHover className="[--duration:20s]">
+      <Marquee pauseOnHover className="[--duration:30s]">
         {firstHalf.map((tech) => (
           <div
             key={tech.name}
@@ -64,7 +64,7 @@ export default function AnimateCard() {
           </div>
         ))}
       </Marquee>
-      <Marquee pauseOnHover className="[--duration:20s]" reverse>
+      <Marquee pauseOnHover className="[--duration:30s]" reverse>
         {secondHalf.map((tech) => (
           <div key={tech.name} className="flex items-center px-4 text-xs">
             <tech.image />
