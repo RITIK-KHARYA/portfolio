@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Cards from "./cards";
 
@@ -14,8 +14,12 @@ export function ProjectSwitchTabs() {
           Projects
         </h2>
         <TabsList className="flex items-center justify-center grid-cols-2 w-[200px] text-center  border-neutral-600 border">
-          <TabsTrigger value="My Work" className="text-xs">My Work</TabsTrigger>
-          <TabsTrigger value="Client Work" className="text-xs">Client Work</TabsTrigger>
+          <TabsTrigger value="My Work" className="text-xs">
+            My Work
+          </TabsTrigger>
+          <TabsTrigger value="Client Work" className="text-xs">
+            Client Work
+          </TabsTrigger>
         </TabsList>
       </div>
 
@@ -57,13 +61,13 @@ export function ProjectSwitchTabs() {
       <TabsContent value="Client Work">
         <Card>
           <CardContent className="p-0">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Cards
-              GithubLinK="https://github.com/ritik-kharya/youthspire"
-              ProjectLink="https://youthspire.in"
-              ProjectName="Youthspire"
-              ProjectDescription="A community platform tailored for young individuals passionate about Web3 and Blockchain technologies."
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Cards
+                GithubLinK="https://github.com/ritik-kharya/youthspire"
+                ProjectLink="https://youthspire.in"
+                ProjectName="Youthspire"
+                ProjectDescription="A community platform tailored for young individuals passionate about Web3 and Blockchain technologies."
+              />
             </div>
           </CardContent>
         </Card>

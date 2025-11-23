@@ -1,19 +1,22 @@
-"use client"
-import { githubData } from "@/app/page";
+"use client";
+import { GitHubData } from "@/shared/types";
 import { useMemo, useState } from "react";
-import { ActivityCalendar } from "react-activity-calendar";
+import { ActivityCalendar, Activity } from "react-activity-calendar";
 
-
-
-export default function Calendar({data,total}:{data:githubData,total:number}) {
- const [current,setCurrent] = useState<{date:string,count:number} | null>(null)
- const text = useMemo(()=>{
-  if (!current){
-    return `${total} contributions in 2025`
-  }
-  return `${current.count} contributions on ${current.date}`
- },[current])
-
+export default function Calendar({
+  data,
+  total,
+}: {
+  data: GitHubData;
+  total: number;
+}) {
+  const [current, setCurrent] = useState<Activity | null>(null);
+  const text = useMemo(() => {
+    if (!current) {
+      return `${total} contributions in 2025`;
+    }
+    return `${current.count} contributions on ${current.date}`;
+  }, [current, total]);
 
   return (
     <ActivityCalendar
@@ -22,10 +25,14 @@ export default function Calendar({data,total}:{data:githubData,total:number}) {
       totalCount={total}
       hideColorLegend={false}
       blockSize={9}
-      eventHandlers={{ onMouseEnter: (e) => (activity) => setCurrent(activity),
-      onMouseLeave: (e) => (activity) => {
-        setCurrent(null)
-      }}}
+      eventHandlers={{
+        onMouseEnter: () => (activity: Activity) => {
+          setCurrent(activity);
+        },
+        onMouseLeave: () => () => {
+          setCurrent(null);
+        },
+      }}
       labels={{
         totalCount: text,
       }}

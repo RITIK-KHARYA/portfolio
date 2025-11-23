@@ -2,30 +2,31 @@ import type React from "react";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
-import Footer from "@/components/footer";
-import { ScheduleCallButton } from "@/components/calButton";
+import { Footer } from "@/components/layout/Footer";
+import { ScheduleCallButton } from "@/features/calendar";
+import { SITE_METADATA } from "@/shared/constants/metadata";
 
 const geist = Geist_Mono({
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Ritik Kharya",
-  description: "Personal website of Ritik Kharya",
-  metadataBase: new URL("https://ritikkharya.com"),
+  title: SITE_METADATA.title,
+  description: SITE_METADATA.description,
+  metadataBase: new URL(SITE_METADATA.url),
   openGraph: {
-    title: "Ritik Kharya",
-    description: "Personal website of Ritik Kharya",
-    url: "https://ritikkharya.com",
-    siteName: "Ritik Kharya",
+    title: SITE_METADATA.title,
+    description: SITE_METADATA.description,
+    url: SITE_METADATA.url,
+    siteName: SITE_METADATA.title,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ritik Kharya",
-    description: "Personal website of Ritik Kharya",
-    creator: "@kharyaritik",
+    title: SITE_METADATA.title,
+    description: SITE_METADATA.description,
+    creator: SITE_METADATA.twitterHandle,
   },
 };
 

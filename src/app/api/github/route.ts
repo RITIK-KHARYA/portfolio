@@ -1,24 +1,50 @@
 import { NextRequest } from "next/server";
+import { EXTERNAL_APIS } from "@/shared/constants/api";
 
 const ONE_DAY = 60 * 60 * 24;
 
 export async function GET(req: NextRequest) {
-  const username = "ritik-kharya";
-  const year = "2025"
-  if (!username) return new Response("Missing username", { status: 400 });
+  try {
+    const { searchParams } = new URL(req.url);
+    const username = searchParams.get("username") || "ritik-kharya";
+    const year = searchParams.get("year") || "2025";
 
-  const res = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${username}?y=${year}`,
-    {
-      next: { revalidate: ONE_DAY },
+    // Validate username to prevent injection
+    if (!/^[\w-]+$/.test(username)) {
+      return Response.json({ error: "Invalid username" }, { status: 400 });
     }
-  );
 
-  if (!res.ok) return new Response("Failed to fetch activity", { status: 500 });
+    // Validate year
+    if (!/^\d{4}$/.test(year)) {
+      return Response.json({ error: "Invalid year" }, { status: 400 });
+    }
 
-  const data = await res.json();
+    const res = await fetch(
+      `${EXTERNAL_APIS.GITHUB_CONTRIBUTIONS}/${username}?y=${year}`,
+      {
+        next: { revalidate: ONE_DAY },
+      }
+    );
 
-  if (!data) return Response.json({ total: 0, data: [] });
+    if (!res.ok) {
+      return Response.json(
+        { error: "Failed to fetch activity" },
+        { status: res.status }
+      );
+    }
 
-  return Response.json({total:data.total[year], data });
+    const data = await res.json();
+
+    if (!data || !data.total) {
+      return Response.json({ total: 0, data: { contributions: [] } });
+    }
+
+    return Response.json({
+      total: data.total[year] || 0,
+      data: { contributions: data.contributions || [] },
+    });
+  } catch (error) {
+    console.error("GitHub API error:", error);
+    return Response.json({ error: "Internal server error" }, { status: 500 });
+  }
 }

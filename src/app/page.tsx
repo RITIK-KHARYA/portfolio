@@ -1,27 +1,22 @@
-import Link from "next/link";
-import { MapPin, Building, Timer } from "lucide-react";
-import { ScrambleText } from "@/components/scramble-text";
+import { MapPin, Timer } from "lucide-react";
+import { ScrambleText } from "@/components/animations/ScrambleText";
 import Image from "next/image";
-import Cards from "@/components/cards";
-import Calendar from "@/components/Contribution";
-import { Activity } from "react-activity-calendar";
-import AnimateCard from "@/components/animate-card";
-import Header from "@/components/Header";
-import { ProjectSwitchTabs } from "@/components/projectSwitchTabs";
-import TimeCard from "@/components/TimeCard";
-import BlogSection from "@/components/blogsection";
-import { ScheduleCallButton } from "@/components/calButton";
+import { ContributionCalendar } from "@/features/github";
+import { TechStackMarquee, ProjectSwitchTabs } from "@/features/projects";
+import { Header } from "@/components/layout/Header";
+import { BlogSection } from "@/features/blog";
+import { GitHubService } from "@/features/github";
+import { GitHubContributionsResponse } from "@/shared/types";
+import { TimeDisplay } from "@/components/layout/TimeDisplay";
 
-export type githubData = {
-  contributions: Activity[];
-};
-
-async function fetchData(): Promise<{ data: githubData; total: number }> {
-  const d = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/github`, {
-    cache: "no-store",
-  });
-  const data = await d.json();
-  return data;
+async function fetchData(): Promise<GitHubContributionsResponse> {
+  try {
+    const service = new GitHubService();
+    return await service.getContributions();
+  } catch (error) {
+    console.error("Failed to fetch GitHub data:", error);
+    return { data: { contributions: [] }, total: 0 };
+  }
 }
 
 export default async function Home() {
@@ -44,7 +39,7 @@ export default async function Home() {
             <div className="items-center space-x-1 text-gray-400 mb-8 inline-flex text-sm sm:text-base">
               <Timer size={16} />
               <span>
-                <TimeCard />
+                <TimeDisplay />
               </span>
             </div>
           </div>
@@ -65,11 +60,11 @@ export default async function Home() {
         </p>
 
         <section className="mb-10">
-          <Calendar data={data.data} total={data.total} />
+          <ContributionCalendar data={data.data} total={data.total} />
         </section>
 
         <section className="mb-10">
-          <AnimateCard />
+          <TechStackMarquee />
         </section>
 
         <section className="mb-10">
@@ -83,16 +78,15 @@ export default async function Home() {
             <span className="text-neutral-300 ">*</span>
             Blogs
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-300 mb-4  sm:p-4">
+          <p className="text-xs sm:text-sm text-neutral-300 mb-4 sm:p-4">
             I blogs about things that interest me more like learning new things,
             experencies, travelling, thoughts on designs and optimisations, and
             more.
           </p>
-          <div className="px-2 ">
+          <div className="px-2">
             <BlogSection />
           </div>
         </section>
-     
       </main>
     </div>
   );
