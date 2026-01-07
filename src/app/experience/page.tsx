@@ -1,41 +1,50 @@
-import { Header } from "@/components/layout/Header";
+import { GitHubService } from "@/features/github";
+import { GitHubContributionsResponse } from "@/shared/types";
+import { VerticalDivider } from "@/components/layout/VerticalDivider";
+import { RightSidebar } from "@/components/layout/RightSidebar";
+import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
+import { ExperienceSection } from "@/components/experience/ExperienceSection";
 
-export default function Experience() {
-  return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white transition-colors p-8 max-w-6xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-[7fr_auto_3fr] gap-8">
-        {/* Left Section - Empty on other pages */}
-        <div className="lg:pr-8"></div>
-
-        {/* Vertical Divider */}
-        <div className="hidden lg:block">
-          <div className="w-px bg-gray-300 dark:bg-gray-700 h-full transition-colors" />
-        </div>
-
-        {/* Right Section */}
-        <div className="lg:pl-8">
-          <div className="mb-8">
-            <Header />
-          </div>
-          <main className="pt-4">
-            <h1 className="text-4xl font-bold mb-8">Experience</h1>
-            
-            <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4">About Me</h2>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                Based in the city, I&apos;m a college sophomore mixing code with
-                creativity. My day flows between intense coding sessions and chill
-                breaks with books and anime. Being both outgoing and introspective
-                helps me groove with my own rhythm - whether that&apos;s late-night coding
-                or team projects. I&apos;m teaching myself full-stack development, building
-                websites from scratch while keeping life balanced with friends and
-                fun. That&apos;s my vibe - focused when it counts, relaxed when needed.
-              </p>
-            </section>
-          </main>
-        </div>
-      </div>
-    </div>
-  );
+async function fetchData(): Promise<GitHubContributionsResponse> {
+  try {
+    const service = new GitHubService();
+    return await service.getContributions();
+  } catch (error) {
+    console.error("Failed to fetch GitHub data:", error);
+    return { data: { contributions: [] }, total: 0 };
+  }
 }
 
+export default async function Experience() {
+  const data = await fetchData();
+  return (
+    <GitHubActivityProvider>
+      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white transition-colors">
+        <div className="max-w-7xl mx-auto px-6 sm:px-6 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[7fr_auto_3fr] gap-12">
+            {/* Left Section - Scrollable */}
+            <div className="lg:pr-12 order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
+              <main className="pt-4">
+                <h1 className="text-4xl sm:text-5xl font-bold mb-10 tracking-tight inter-700">
+                  Experience
+                </h1>
+                <ExperienceSection />
+              </main>
+            </div>
+
+            {/* Vertical Divider */}
+            <div
+              className="hidden lg:block order-2"
+              style={{ minHeight: "100vh" }}
+            >
+              <VerticalDivider />
+            </div>
+
+            {/* Right Section - Fixed */}
+            <RightSidebar data={data} />
+          </div>
+        </div>
+      </div>
+    </GitHubActivityProvider>
+  );
+}
