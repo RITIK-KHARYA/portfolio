@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { ActivityCalendar, Activity } from "react-activity-calendar";
 import { GitHubData } from "@/shared/types";
+import { useTheme } from "next-themes";
 
 export function ContributionCalendar({
   data,
@@ -10,6 +11,7 @@ export function ContributionCalendar({
   data: GitHubData;
   total: number;
 }) {
+  const { theme } = useTheme();
   const [current, setCurrent] = useState<Activity | null>(null);
   const text = useMemo(() => {
     if (!current) {
@@ -21,7 +23,7 @@ export function ContributionCalendar({
   return (
     <ActivityCalendar
       data={data.contributions}
-      colorScheme="dark"
+      colorScheme={theme === "dark" ? "dark" : "light"}
       totalCount={total}
       hideColorLegend={false}
       blockSize={9}

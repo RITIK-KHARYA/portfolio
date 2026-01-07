@@ -2,9 +2,9 @@ import type React from "react";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
 import { ScheduleCallButton } from "@/features/calendar";
 import { SITE_METADATA } from "@/shared/constants/metadata";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const geist = Geist_Mono({
   subsets: ["latin"],
@@ -36,18 +36,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geist.className} min-h-screen bg-no-repeat bg-cover bg-center`}
-        suppressHydrationWarning
-        style={{
-          backgroundImage: 'url("/back4.png")',
-          backgroundAttachment: "fixed",
-        }}
-      >
-        {children}
-        <Footer />
-        <ScheduleCallButton />
+    <html lang="en" suppressHydrationWarning>
+      <body className={geist.className}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+
+          <ScheduleCallButton />
+        </ThemeProvider>
       </body>
     </html>
   );

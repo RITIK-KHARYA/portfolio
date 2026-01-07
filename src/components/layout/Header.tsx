@@ -7,35 +7,25 @@ export function Header() {
   useKeyboardNavigation();
 
   return (
-    <nav className="flex space-x-4 mb-12 text-gray-400">
+    <nav className="flex space-x-6 text-black dark:text-white">
       <Link
-        href={ROUTES.HOME}
-        className="hover:text-white transition-colors group"
+        href={ROUTES.BLOG}
+        className="hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
       >
-        <span className="text-neutral-700 group-hover:text-neutral-500">[</span>
-        h
-        <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
-        home
+        [Blog]
       </Link>
       <Link
         href={ROUTES.PROJECTS}
-        className="hover:text-white transition-colors group"
+        className="hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
       >
-        <span className="text-neutral-700 group-hover:text-neutral-500">[</span>
-        p
-        <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
-        projects
+        [Projects]
       </Link>
       <Link
-        href={ROUTES.BLOG}
-        className="hover:text-white transition-colors group"
+        href={ROUTES.EXPERIENCE}
+        className="hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
       >
-        <span className="text-neutral-700 group-hover:text-neutral-500">[</span>
-        b
-        <span className="text-neutral-700 group-hover:text-neutral-500">]</span>{" "}
-        blogs
+        [Experience]
       </Link>
     </nav>
   );
 }
-

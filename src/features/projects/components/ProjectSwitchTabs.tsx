@@ -9,22 +9,22 @@ export function ProjectSwitchTabs() {
   return (
     <Tabs defaultValue="My Work" className="w-full">
       <div className="flex justify-between items-center mb-4">
-        <h2 className="sm:text-2xl text-xl font-semibold flex gap-x-2">
-          <span className="text-neutral-300 text-sm md:text-2xl">*</span>
+        <h2 className="sm:text-2xl text-xl font-semibold flex gap-x-2 text-black dark:text-white">
+          <span className="text-gray-400 dark:text-gray-500 text-sm md:text-2xl">*</span>
           Projects
         </h2>
-        <TabsList className="flex items-center justify-center grid-cols-2 w-[200px] text-center border-neutral-600 border">
-          <TabsTrigger value="My Work" className="text-xs">
+        <TabsList className="flex items-center justify-center grid-cols-2 w-[200px] text-center border-gray-300 dark:border-gray-700 border bg-white dark:bg-black">
+          <TabsTrigger value="My Work" className="text-xs text-gray-600 dark:text-gray-400 data-[state=active]:text-black dark:data-[state=active]:text-white">
             My Work
           </TabsTrigger>
-          <TabsTrigger value="Client Work" className="text-xs">
+          <TabsTrigger value="Client Work" className="text-xs text-gray-600 dark:text-gray-400 data-[state=active]:text-black dark:data-[state=active]:text-white">
             Client Work
           </TabsTrigger>
         </TabsList>
       </div>
 
       <TabsContent value="My Work">
-        <Card>
+        <Card className="bg-transparent border-0 shadow-none">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {MY_PROJECTS.map((project) => (
@@ -36,7 +36,7 @@ export function ProjectSwitchTabs() {
       </TabsContent>
 
       <TabsContent value="Client Work">
-        <Card>
+        <Card className="bg-transparent border-0 shadow-none">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {CLIENT_PROJECTS.map((project) => (

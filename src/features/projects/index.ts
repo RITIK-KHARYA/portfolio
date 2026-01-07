@@ -4,3 +4,7 @@ export { TechStackMarquee } from "./components/TechStackMarquee";
 export { MY_PROJECTS, CLIENT_PROJECTS } from "./constants/projects.data";
 export { TECH_STACK } from "./constants/tech-stack.data";
 
+
+
+
+
