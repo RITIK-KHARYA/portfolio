@@ -19,7 +19,7 @@ export const RightSidebar = memo(function RightSidebar({
         <Header />
       </div>
       {/* Horizontal Divider separating navigation from cube */}
-      <div className="w-full h-px bg-gray-300 dark:bg-gray-700 mb-10 transition-colors"></div>
+      <div className="w-full border-t border-dashed border-gray-300 dark:border-gray-700 mb-10 transition-colors"></div>
       <div>
         <ActivityCubeWrapper data={data.data} total={data.total} />
       </div>

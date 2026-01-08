@@ -2,46 +2,72 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ProjectCard } from "./ProjectCard";
-import { MY_PROJECTS, CLIENT_PROJECTS } from "../constants/projects.data";
+import Cards from "@/components/cards";
 
 export function ProjectSwitchTabs() {
   return (
-    <Tabs defaultValue="My Work" className="w-full">
+    <Tabs defaultValue="My Work" className="w-full  border-0 border-black">
+      {/* Header + Triggers in one row */}
       <div className="flex justify-between items-center mb-4">
-        <h2 className="sm:text-2xl text-xl font-semibold flex gap-x-2 text-black dark:text-white">
-          <span className="text-gray-400 dark:text-gray-500 text-sm md:text-2xl">*</span>
+        <h2 className="sm:text-2xl text-xl font-semibold flex gap-x-2 ">
+          <span className="text-neutral-300  text-sm md:text-2xl">*</span>
           Projects
         </h2>
-        <TabsList className="flex items-center justify-center grid-cols-2 w-[200px] text-center border-gray-300 dark:border-gray-700 border bg-white dark:bg-black">
-          <TabsTrigger value="My Work" className="text-xs text-gray-600 dark:text-gray-400 data-[state=active]:text-black dark:data-[state=active]:text-white">
+        <TabsList className="flex items-center justify-center grid-cols-2 w-[200px] text-center border-0">
+          <TabsTrigger value="My Work" className="text-xs">
             My Work
           </TabsTrigger>
-          <TabsTrigger value="Client Work" className="text-xs text-gray-600 dark:text-gray-400 data-[state=active]:text-black dark:data-[state=active]:text-white">
+          <TabsTrigger value="Client Work" className="text-xs">
             Client Work
           </TabsTrigger>
         </TabsList>
       </div>
 
+      {/* Tab Contents Below */}
       <TabsContent value="My Work">
-        <Card className="bg-transparent border-0 shadow-none">
+        <Card className="border-0">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {MY_PROJECTS.map((project) => (
-                <ProjectCard key={project.name} {...project} />
-              ))}
+              <Cards
+                GithubLinK="https://github.com/RITIK-KHARYA/diary"
+                ProjectLink="https://diarycover.vercel.app"
+                ProjectName="Diarycover"
+                ProjectDescription="A microblogging website which allows you to share your thoughts and connect with people around world"
+              />
+              <Cards
+                GithubLinK="https://github.com/RITIK-KHARYA/getty-2.O-"
+                ProjectLink="https://getty.vercel.app"
+                ProjectName="Getty"
+                status="...Building"
+                ProjectDescription="Chatting website allows users to make friends and connect with people around the world"
+              />
+              <Cards
+                GithubLinK="https://github.com/ritik-kharya/plura"
+                ProjectLink="https://Plura.pro"
+                ProjectName="Plura"
+                ProjectDescription="Plura creates AI agents to automate tasks and interact consistently across platforms."
+              />
+              <Cards
+                GithubLinK="https://github.com/plura-ai/docs"
+                ProjectLink="https://docs.plura.pro"
+                ProjectName="Plura-docs"
+                ProjectDescription="Website related the documentations app for Plura & SDKs."
+              />
             </div>
           </CardContent>
         </Card>
       </TabsContent>
 
       <TabsContent value="Client Work">
-        <Card className="bg-transparent border-0 shadow-none">
+        <Card className="border-0">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {CLIENT_PROJECTS.map((project) => (
-                <ProjectCard key={project.name} {...project} />
-              ))}
+              <Cards
+                GithubLinK="https://github.com/ritik-kharya/youthspire"
+                ProjectLink="https://youthspire.in"
+                ProjectName="Youthspire"
+                ProjectDescription="A community platform tailored for young individuals passionate about Web3 and Blockchain technologies."
+              />
             </div>
           </CardContent>
         </Card>
@@ -49,4 +75,3 @@ export function ProjectSwitchTabs() {
     </Tabs>
   );
 }
-

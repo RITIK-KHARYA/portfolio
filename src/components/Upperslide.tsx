@@ -1,5 +1,6 @@
 import { Github, Instagram, Linkedin, Twitter } from "lucide-react";
 import Image from "next/image";
+import { SocialTooltip } from "@/components/ui/SocialTooltip";
 
 const socialLinks = [
   {
@@ -53,13 +54,14 @@ export default function Upperslide() {
 
       <div className="flex gap-2 md:gap-3">
         {socialLinks.map((icon) => (
-          <a
-            href={icon.href}
-            className="w-8 h-8 rounded-sm bg-card flex items-center justify-center hover:bg-neutral-800/90 transition-colors"
-            key={icon.name}
-          >
-            {icon.icon}
-          </a>
+          <SocialTooltip key={icon.name} label={icon.name} side="top">
+            <a
+              href={icon.href}
+              className="w-8 h-8 rounded-sm bg-card flex items-center justify-center hover:bg-neutral-800/90 transition-colors"
+            >
+              {icon.icon}
+            </a>
+          </SocialTooltip>
         ))}
       </div>
     </div>

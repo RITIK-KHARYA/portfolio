@@ -37,7 +37,7 @@ export function NameSection() {
         
         {/* Horizontal line with circle - extends to divider on larger screens */}
         <div className="hidden lg:flex items-center flex-1 ml-4">
-          <div className="h-px bg-gray-400 dark:bg-gray-600 flex-1" />
+          <div className="border-t border-dashed border-gray-400 dark:border-gray-600 flex-1" />
           <div className="w-2 h-2 rounded-full border-2 border-gray-400 dark:border-gray-600 bg-transparent flex-shrink-0" />
         </div>
       </div>

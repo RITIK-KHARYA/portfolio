@@ -22,7 +22,7 @@ export default function Cards({
   GithubLinK,
 }: CardsProps) {
   return (
-    <div className="w-[22rem] h-48 border bg-neutral-900 border-neutral-800 relative rounded-md p-4 shadow-md transition hover:shadow-neutral-800/20 group ">
+    <div className="w-[22rem] h-48 border-0 bg-neutral-900 relative rounded-md p-4 shadow-md transition hover:shadow-neutral-800/20 group ">
       {[
         "top-0 left-0",
         "top-0 right-0",
