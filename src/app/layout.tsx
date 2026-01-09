@@ -5,6 +5,7 @@ import { Geist_Mono, Geist } from "next/font/google";
 import { ScheduleCallButton } from "@/features/calendar";
 import { SITE_METADATA } from "@/shared/constants/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 const geist = Geist_Mono({
   subsets: ["latin"],
@@ -51,6 +52,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ThemeToggle />
           {children}
 
           <ScheduleCallButton />

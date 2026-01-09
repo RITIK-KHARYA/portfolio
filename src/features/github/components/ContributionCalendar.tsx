@@ -26,7 +26,7 @@ export function ContributionCalendar({
       colorScheme={theme === "dark" ? "dark" : "light"}
       totalCount={total}
       hideColorLegend={false}
-      blockSize={9}
+      blockSize={10.1}
       eventHandlers={{
         onMouseEnter: () => (activity: Activity) => {
           setCurrent(activity);

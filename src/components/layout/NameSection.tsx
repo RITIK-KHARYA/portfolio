@@ -25,7 +25,6 @@ export function NameSection() {
           />
 
           <span className="text-xl sm:text-2xl font-bold animate-fade-in text-black dark:text-neutral-200 flex flex-col items-start">
-            <ThemeToggle />
             <ScrambleText text="Ritik Kharya" />
           </span>
         </div>

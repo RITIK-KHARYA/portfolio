@@ -5,7 +5,8 @@ import { RightSidebar } from "@/components/layout/RightSidebar";
 import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import Link from "next/link";
-import { ArrowRight, Undo, Undo2 } from "lucide-react";
+import { Undo2 } from "lucide-react";
+
 
 async function fetchData(): Promise<GitHubContributionsResponse> {
   try {

@@ -7,33 +7,49 @@ import Cards from "@/components/cards";
 export function ProjectSwitchTabs() {
   return (
     <Tabs defaultValue="My Work" className="w-full">
-      {/* Header + Triggers in one row */}
+      {/* Header + Triggers */}
       <div className="flex justify-between items-center mb-4">
-        <h2 className="sm:text-2xl text-xl font-semibold flex gap-x-2 text-black dark:text-white">
-          <span className="text-green-500 dark:text-green-400 text-sm md:text-2xl">
-            *
-          </span>
+        <h2 className="text-xl sm:text-2xl font-semibold flex gap-x-2 text-black dark:text-white">
+          <span className="text-gray-400 dark:text-gray-500">*</span>
           Projects
         </h2>
-        <TabsList className="flex items-center justify-center grid-cols-2 w-[200px] text-center dark:bg-neutral-900 bg-neutral-100 rounded-none dark:text-white dark:border-neutral-800 border border-gray-200 dark:border-0">
+
+        <TabsList className="flex items-center justify-center w-[200px] bg-neutral-100 dark:bg-neutral-900 border border-gray-200 dark:border-0 rounded-none">
           <TabsTrigger
             value="My Work"
-            className="text-xs text-neutral-700 dark:text-neutral-100 data-[state=active]:bg-white dark:data-[state=active]:bg-background data-[state=active]:text-black dark:data-[state=active]:text-foreground"
+            className="
+              text-xs
+              text-neutral-600 dark:text-neutral-400
+              data-[state=active]:text-black
+              dark:data-[state=active]:text-white
+              hover:text-neutral-900
+              dark:hover:text-white
+              transition-colors
+            "
           >
             My Work
           </TabsTrigger>
+
           <TabsTrigger
             value="Client Work"
-            className="text-xs text-neutral-700 dark:text-neutral-100 data-[state=active]:bg-white dark:data-[state=active]:bg-background data-[state=active]:text-black dark:data-[state=active]:text-foreground"
+            className="
+              text-xs
+              text-neutral-600 dark:text-neutral-400
+              data-[state=active]:text-black
+              dark:data-[state=active]:text-white
+              hover:text-neutral-900
+              dark:hover:text-white
+              transition-colors
+            "
           >
             Client Work
           </TabsTrigger>
         </TabsList>
       </div>
 
-      {/* Tab Contents Below */}
-      <TabsContent value="My Work">
-        <Card className="border-0">
+      {/* My Work */}
+      <TabsContent value="My Work" className="text-black dark:text-neutral-300">
+        <Card className="border-0 bg-neutral-200 dark:bg-neutral-950">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Cards
@@ -66,8 +82,12 @@ export function ProjectSwitchTabs() {
         </Card>
       </TabsContent>
 
-      <TabsContent value="Client Work">
-        <Card className="border-0">
+      {/* Client Work */}
+      <TabsContent
+        value="Client Work"
+        className="text-black dark:text-neutral-300"
+      >
+        <Card className="border-0 bg-neutral-200 dark:bg-neutral-950">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Cards

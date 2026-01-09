@@ -32,7 +32,7 @@ export function CubeContainer() {
 
     const chars = " .:-=+*#%@";
     const cubeSize = 100;
-    const step = 12;
+    const step = 22;
 
     let angleX = 0;
     let angleY = 0;
@@ -115,7 +115,7 @@ export function CubeContainer() {
 
       const isDark =
         theme === "dark" || document.documentElement.classList.contains("dark");
-      const bgColor = isDark ? "#000000" : "#ffffff";
+      const bgColor = isDark ? "#0a0a0a" : "#ffffff";
       const textColor = isDark ? "rgba(255, 255, 255, " : "rgba(0, 0, 0, ";
 
       if (ctx) {
@@ -153,9 +153,9 @@ export function CubeContainer() {
         }
       }
 
-      angleX += 0.01;
-      angleY += 0.015;
-      angleZ += 0.006;
+      angleX += 0.001; // was 0.01
+      angleY += 0.0019; // was 0.015
+      angleZ += 0.0019; // was 0.006
     }
 
     let animationId: number;
@@ -179,7 +179,7 @@ export function CubeContainer() {
   }, [theme]);
 
   return (
-    <div className="w-full lg:h-[400px] dark:bg-neutral-950 rounded-lg overflow-hidden relative transition-colors">
+    <div className="w-full lg:h-[400px] pt-10 dark:bg-neutral-950 rounded-lg overflow-hidden relative transition-colors">
       <canvas ref={canvasRef} className="w-full h-full" />
     </div>
   );

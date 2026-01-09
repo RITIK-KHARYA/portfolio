@@ -16,7 +16,7 @@ export function GitHubActivitySection({ data, total }: GitHubActivitySectionProp
   if (!showCalendar) return null;
 
   return (
-    <section className="mb-14 max-w-full overflow-hidden">
+    <section className="mb-14 min-w-full overflow-hidden">
       <ContributionCalendar data={data} total={total} />
     </section>
   );

@@ -1,32 +1,42 @@
 "use client";
 
-import { Moon, MoonIcon, Sun, SunIcon } from "lucide-react";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import clsx from "clsx";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-900 transition-colors text-gray-600 dark:text-gray-400"
       aria-label="Toggle theme"
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className="fixed top-0 left-6 z-50 flex flex-col items-center select-none"
     >
-      {theme === "dark" ? (
-        <SunIcon strokeWidth={1} className="h-4 w-4" />
-      ) : (
-        <MoonIcon className="h-4 w-4" />
-      )}
+      {/* Thread / Rope */}
+      <div className="h-12 w-[2px] bg-neutral-400 dark:bg-neutral-600" />
+
+      {/* Lantern */}
+      <div className="origin-top transition-transform duration-300 hover:rotate-[2deg]">
+        <Image
+          src="/lantern.png"
+          alt="Lantern theme toggle"
+          width={64}
+          height={96}
+          priority
+          className={clsx(
+            "transition-all duration-300",
+            theme === "dark"
+              ? "drop-shadow-[0_0_18px_rgba(255,200,80,0.35)]"
+              : "drop-shadow-none"
+          )}
+        />
+      </div>
     </button>
   );
 }

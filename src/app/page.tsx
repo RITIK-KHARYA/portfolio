@@ -28,9 +28,6 @@ export default async function Home() {
             {/* Left Section - Scrollable */}
             <div className="lg:pr-12 order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
               <NameSection />
-
-              {/* <BulletPoints /> */}
-
               <p className="text-gray-600 dark:text-gray-400 mb-16 leading-relaxed text-sm sm:text-base max-w-full">
                 I&apos;m a 19 y/o cs undergrad student. i love building things
                 and solving problems. i enjoy building cool websites,

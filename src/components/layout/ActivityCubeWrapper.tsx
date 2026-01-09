@@ -24,7 +24,7 @@ export const ActivityCubeWrapper = memo(function ActivityCubeWrapper({ data, tot
   return (
     <div className="w-full lg:h-[400px] dark:bg-black bg-white rounded-lg overflow-hidden relative transition-colors">
       {/* Toggle Button */}
-      <button
+      {/* <button
         onClick={handleToggle}
         className="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-md text-xs font-mono backdrop-blur-sm transition-all hover:scale-105 active:scale-95"
         style={{
@@ -37,14 +37,15 @@ export const ActivityCubeWrapper = memo(function ActivityCubeWrapper({ data, tot
         aria-label={showCalendar ? "Switch to cube view" : "Switch to calendar view"}
       >
         {showCalendar ? "🎲 Cube View" : "📅 Calendar View"}
-      </button>
+      </button> */}
 
       {/* Render appropriate cube based on toggle state */}
-      {showCalendar ? (
+      {/* {showCalendar ? (
         <CubeContainer />
       ) : (
         <ActivityCube data={data} total={total} />
-      )}
+      )} */}
+      <CubeContainer />
     </div>
   );
 });
