@@ -9,7 +9,7 @@ export function TechStackMarquee() {
 
   return (
     <div className="relative flex w-full max-w-full flex-col items-center justify-center overflow-hidden">
-      <Marquee pauseOnHover className="[--duration:30s]">
+      <Marquee pauseOnHover className="">
         {firstHalf.map((tech) => (
           <div
             key={tech.name}
@@ -20,7 +20,7 @@ export function TechStackMarquee() {
           </div>
         ))}
       </Marquee>
-      <Marquee pauseOnHover className="[--duration:30s]" reverse>
+      <Marquee pauseOnHover className="" reverse>
         {secondHalf.map((tech) => (
           <div
             key={tech.name}

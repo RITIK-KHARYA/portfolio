@@ -1,47 +1,48 @@
 "use client";
 
+import { ScrambleText } from "../animations/ScrambleText";
 import { ThemeToggle } from "./ThemeToggle";
+import { TimeDisplay } from "./TimeDisplay";
+import { MapPin, Timer } from "lucide-react";
+import Image from "next/image";
+import Waves from "../Waves";
+import { AestheticWavesBackground } from "../aestheticwavesbackground";
 
 export function NameSection() {
   return (
-    <div className="relative mb-12">
-      {/* Light green rectangular highlight */}
-      <div className="absolute top-0 left-0 w-20 h-14 sm:w-24 sm:h-16 bg-green-accent dark:bg-green-accent rounded-lg -z-10" />
-      
-      {/* Annotation "That's Me" */}
-      <div className="relative mb-2">
-        <span className="handwritten text-xs sm:text-sm text-gray-600 dark:text-gray-400 absolute -top-5 sm:-top-6 left-6 sm:left-8">
-          That&apos;s Me
-          <svg
-            className="inline-block ml-1 w-3 h-3 sm:w-4 sm:h-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </span>
-      </div>
+    <section className="relative mb-10">
+      <AestheticWavesBackground />
+      {/* Main Content Container */}
+      <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Left Section: Avatar and Name */}
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Image
+            src="/avatar2.png"
+            alt="Ritik Kharya avatar"
+            width={100}
+            height={100}
+            className="rounded-lg object-cover p-2 border border-neutral-400/40 shadow-[0_0_10px_0_rgba(0,0,0,0.1)] backdrop-blur-sm bg-white dark:bg-black"
+          />
 
-      {/* Name with horizontal line extending to divider and theme toggle */}
-      <div className="flex items-center gap-2 sm:gap-4 relative">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold italic text-black dark:text-white">
-          Ritik Kharya
-        </h1>
-        
-        {/* Theme Toggle - positioned aesthetically after name */}
-        <div className="ml-2 sm:ml-3">
-          <ThemeToggle />
+          <span className="text-xl sm:text-2xl font-bold animate-fade-in text-black dark:text-neutral-200 flex flex-col items-start">
+            <ThemeToggle />
+            <ScrambleText text="Ritik Kharya" />
+          </span>
         </div>
-        
-        {/* Horizontal line with circle - extends to divider on larger screens */}
-        <div className="hidden lg:flex items-center flex-1 ml-4">
-          <div className="border-t border-dashed border-gray-400 dark:border-gray-600 flex-1" />
-          <div className="w-2 h-2 rounded-full border-2 border-gray-400 dark:border-gray-600 bg-transparent flex-shrink-0" />
+
+        {/* Right Section: Theme Toggle and Info */}
+        <div className="flex flex-col items-end gap-3">
+          <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
+            <MapPin size={16} aria-hidden="true" />
+            <span>delhi,India</span>
+          </div>
+
+          <div className="flex items-center justify-start w-full gap-1 text-sm text-gray-600 dark:text-gray-400">
+            <Timer size={16} aria-hidden="true" />
+            <TimeDisplay />
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
-

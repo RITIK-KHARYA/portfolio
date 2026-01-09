@@ -10,7 +10,7 @@ interface GitHubActivityContextType {
 const GitHubActivityContext = createContext<GitHubActivityContextType | undefined>(undefined);
 
 export function GitHubActivityProvider({ children }: { children: ReactNode }) {
-  const [showCalendar, setShowCalendar] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(true);
 
   return (
     <GitHubActivityContext.Provider value={{ showCalendar, setShowCalendar }}>

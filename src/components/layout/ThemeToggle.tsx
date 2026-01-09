@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, MoonIcon, Sun, SunIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -19,13 +19,13 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-400"
+      className="p-2 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-900 transition-colors text-gray-600 dark:text-gray-400"
       aria-label="Toggle theme"
     >
       {theme === "dark" ? (
-        <Sun className="h-4 w-4" />
+        <SunIcon strokeWidth={1} className="h-4 w-4" />
       ) : (
-        <Moon className="h-4 w-4" />
+        <MoonIcon className="h-4 w-4" />
       )}
     </button>
   );

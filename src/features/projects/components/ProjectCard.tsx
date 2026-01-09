@@ -45,7 +45,9 @@ export function ProjectCard({
               {status}
             </p>
           )}
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">{description}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
+            {description}
+          </p>
         </div>
 
         <div className="flex justify-start">
@@ -63,4 +65,3 @@ export function ProjectCard({
     </div>
   );
 }
-

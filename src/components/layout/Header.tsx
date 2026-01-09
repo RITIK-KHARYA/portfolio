@@ -1,30 +1,83 @@
 "use client";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useKeyboardNavigation } from "@/shared/hooks";
-import { ROUTES } from "@/shared/constants/routes";
 
-export function Header() {
-  useKeyboardNavigation();
+export default function Header() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Only trigger if not typing in an input/textarea
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      ) {
+        return;
+      }
+
+      if (e.key === "h" || e.key === "H") {
+        router.push("/");
+      } else if (e.key === "b" || e.key === "B") {
+        router.push("/blog");
+      } else if (e.key === "p" || e.key === "P") {
+        router.push("/projects");
+      } else if (e.key === "e" || e.key === "E") {
+        router.push("/experience");
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [router]);
 
   return (
-    <nav className="flex space-x-6 text-black dark:text-white">
+    <nav className="flex flex-wrap gap-x-3 gap-y-1 mb-12 font-mono text-sm tracking-tight">
       <Link
-        href={ROUTES.BLOG}
-        className="hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
+        href="/"
+        className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
       >
-        [Blog]
+        <span className="text-neutral-700">[</span>
+        <span className="text-neutral-900 dark:text-neutral-100">
+          h
+        </span>
+        <span className="text-neutral-700">]</span>
+        <span className="ml-0.5">home</span>
       </Link>
       <Link
-        href={ROUTES.PROJECTS}
-        className="hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
+        href="/projects"
+        className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
       >
-        [Projects]
+        <span className="text-neutral-700">[</span>
+        <span className="text-neutral-900 dark:text-neutral-100">
+          p
+        </span>
+        <span className="text-neutral-700">]</span>
+        <span className="ml-0.5">projects</span>
       </Link>
       <Link
-        href={ROUTES.EXPERIENCE}
-        className="hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
+        href="/blog"
+        className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
       >
-        [Experience]
+        <span className="text-neutral-700">[</span>
+        <span className="text-neutral-900 dark:text-neutral-100">
+          b
+        </span>
+        <span className="text-neutral-700">]</span>
+        <span className="ml-0.5">blog</span>
+      </Link>
+      <Link
+        href="/experience"
+        className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
+      >
+        <span className="text-neutral-700">[</span>
+        <span className="text-neutral-900 dark:text-neutral-100">
+          e
+        </span>
+        <span className="text-neutral-700">]</span>
+        <span className="ml-0.5">experience</span>
       </Link>
     </nav>
   );

@@ -6,10 +6,7 @@ import { EXPERIENCE_DATA, EXPERIENCE_COMPANIES } from "@/shared/data/experience"
 export function ExperienceSection() {
   return (
     <section className="mb-14 max-w-full">
-      <h2 className="text-2xl sm:text-3xl font-bold flex gap-x-2 mb-8 text-black dark:text-white tracking-tight inter-700">
-        <span className="text-gray-400 dark:text-gray-500">*</span>
-        Experience
-      </h2>
+   
       
       <div className="space-y-12">
         {EXPERIENCE_COMPANIES.map((company) => {

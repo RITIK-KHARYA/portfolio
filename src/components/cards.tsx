@@ -9,7 +9,7 @@ import {
 interface CardsProps {
   ProjectLink: string;
   ProjectName: string;
-  status?:string,
+  status?: string;
   ProjectDescription: string;
   GithubLinK: string;
 }
@@ -22,7 +22,7 @@ export default function Cards({
   GithubLinK,
 }: CardsProps) {
   return (
-    <div className="w-[22rem] h-48 border-0 bg-neutral-900 relative rounded-md p-4 shadow-md transition hover:shadow-neutral-800/20 group ">
+    <div className="w-full h-48 border rounded-none bg-white dark:bg-neutral-900 border-gray-300 dark:border-0 relative p-4 shadow-sm dark:shadow-md transition hover:shadow-md dark:hover:shadow-neutral-800/20 group">
       {[
         "top-0 left-0",
         "top-0 right-0",
@@ -31,7 +31,7 @@ export default function Cards({
       ].map((pos, idx) => (
         <div
           key={idx}
-          className={`absolute w-2 h-2 border-neutral-700 group-hover:border-neutral-500 ${pos} ${
+          className={`absolute w-2 h-2 border-gray-400 dark:border-neutral-700 group-hover:border-gray-600 dark:group-hover:border-neutral-500 transition-colors ${pos} ${
             pos.includes("top") ? "border-t" : "border-b"
           } ${pos.includes("left") ? "border-l" : "border-r"}`}
         />
@@ -43,21 +43,23 @@ export default function Cards({
             href={ProjectLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white text-lg font-semibold hover:underline"
+            className="text-black dark:text-white text-lg font-semibold hover:underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
           >
             {ProjectName}
 
             <MoveUpRight
               size={16}
-              className="inline-flex ml-4 text-neutral-400 "
+              className="inline-flex ml-4 text-gray-500 dark:text-neutral-400 group-hover:text-gray-700 dark:group-hover:text-neutral-300 transition-colors"
             />
           </a>
-          <p className="text-orange-400 text-xs flex items-center justify-end animate-pulse ">
-            {
-              status
-            }
+          {status && (
+            <p className="text-orange-500 dark:text-orange-400 text-xs flex items-center justify-end animate-pulse">
+              {status}
+            </p>
+          )}
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
+            {ProjectDescription}
           </p>
-          <p className="text-sm text-gray-400 mt-4">{ProjectDescription}</p>
         </div>
 
         <div className="flex justify-start">
@@ -65,7 +67,7 @@ export default function Cards({
             href={GithubLinK}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition"
+            className="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
             aria-label="GitHub Link"
           >
             <GithubIcon size={16} />

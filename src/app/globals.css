@@ -164,6 +164,14 @@ body {
   --ring: var(--color-accent);
 }
 
+.custom-theme {
+  /* Your custom theme color variables */
+  --color-border: #2a0f07;
+  --background: rgb(45, 16, 7);
+  --foreground: rgb(43, 17, 7);
+  /* ... other variables ... */
+}
+
 /* Hide scrollbars globally */
 * {
   scrollbar-width: none; /* Firefox */
