@@ -1,5 +1,4 @@
 import { TechStackMarquee, ProjectSwitchTabs } from "@/features/projects";
-import { BlogSection } from "@/features/blog";
 import { GitHubService } from "@/features/github";
 import { GitHubContributionsResponse } from "@/shared/types";
 import { NameSection } from "@/components/layout/NameSection";
@@ -9,72 +8,69 @@ import { GitHubActivitySection } from "@/components/layout/GitHubActivitySection
 import { RightSidebar } from "@/components/layout/RightSidebar";
 
 async function fetchData(): Promise<GitHubContributionsResponse> {
+  const service = new GitHubService();
   try {
-    const service = new GitHubService();
     return await service.getContributions();
-  } catch (error) {
-    console.error("Failed to fetch GitHub data:", error);
+  } catch {
     return { data: { contributions: [] }, total: 0 };
   }
 }
 
 export default async function Home() {
   const data = await fetchData();
+
   return (
     <GitHubActivityProvider>
-      <div className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white transition-colors ">
-        <div className="max-w-7xl mx-auto px-6 sm:px-6 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[7fr_auto_3fr] gap-12">
-            {/* Left Section - Scrollable */}
-            <div className="lg:pr-12 order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
+      <main className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white">
+        {/* ONLY top + bottom spacing */}
+        <div className="max-w-7xl mx-auto my-auto px-6 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_360px] gap-12">
+            {/* Left */}
+            <section className="lg:h-screen lg:overflow-y-auto">
               <NameSection />
-              <p className="text-gray-600 dark:text-gray-400 mb-16 leading-relaxed text-sm sm:text-base max-w-full">
-                I&apos;m a 19 y/o cs undergrad student. i love building things
-                and solving problems. i enjoy building cool websites,
-                theoretical computer science and i live on the terminal. if
-                i&apos;m not coding, i&apos;m probably doing monkeytype,
-                watching movies or stalking over some designers 🤠.
+
+              <p className="mt-0 mb-12 max-w-2xl text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-400">
+                I&apos;m a 19 y/o cs undergrad student. I love building things
+                and solving problems. Mostly living in the terminal, building
+                cool websites, learning CS theory, typing on monkeytype,
+                watching movies, or stalking designers 🤠.
               </p>
 
               <GitHubActivitySection data={data.data} total={data.total} />
 
-              <section className="mb-14 max-w-full overflow-hidden">
+              <div className="mt-12">
                 <TechStackMarquee />
-              </section>
+              </div>
 
-              <section className="mb-14 max-w-full overflow-hidden">
+              <div className="mt-12">
                 <ProjectSwitchTabs />
-              </section>
+              </div>
 
-              <section className="mb-14 max-w-full overflow-hidden">
-                <h2 className="text-xl sm:text-2xl font-bold flex gap-x-2 mb-4 text-black dark:text-white">
-                  <span className="text-gray-400 dark:text-gray-500">*</span>
+              {/* NO extra bottom padding */}
+              <div className="mt-12">
+                <h2 className="text-xl sm:text-2xl font-bold mb-2">
+                  <span className="text-gray-400 dark:text-gray-500">*</span>{" "}
                   Blogs
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  I blogs about things that interest me more like learning new
-                  things, experencies, travelling, thoughts on designs and
-                  optimisations, and more.
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                  Writing about learning, experiences, travel, design thoughts
+                  and optimizations.
                 </p>
-                <div>
-                  <BlogSection />
-                </div>
-              </section>
-            </div>
+              </div>
+            </section>
 
-            {/* Vertical Divider */}
-            <div
-              className="hidden lg:block order-2"
-              style={{ minHeight: "100vh" }}
-            >
+            {/* Divider */}
+            <div className="hidden lg:block">
               <VerticalDivider />
             </div>
 
-            {/* Right Section - Fixed */}
-            <RightSidebar data={data} />
+            {/* Right */}
+            <aside className="lg:sticky lg:top-10">
+              <RightSidebar data={data} />
+            </aside>
           </div>
         </div>
-      </div>
+      </main>
     </GitHubActivityProvider>
   );
 }

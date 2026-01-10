@@ -16,7 +16,7 @@ export const AestheticWavesBackground = () => {
   return (
     <div className="sticky top-0 left-0 w-full h-full pb-24 animate-pulse">
       <Waves
-        className="absolute inset-0 z-0 w-full h-[10vh] opacity-30"
+        className="absolute inset-0 z-0 w-full h-[10vh] cursor-none opacity-30"
         lineColor={lineColor}
         backgroundColor={backgroundColor}
         waveSpeedX={0.02}

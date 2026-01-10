@@ -10,10 +10,10 @@ import { AestheticWavesBackground } from "../aestheticwavesbackground";
 
 export function NameSection() {
   return (
-    <section className="relative mb-10">
+    <section className="relative mb-12">
       <AestheticWavesBackground />
       {/* Main Content Container */}
-      <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="relative z-10 sm:mt-8 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left Section: Avatar and Name */}
         <div className="flex items-center gap-2 sm:gap-4">
           <Image

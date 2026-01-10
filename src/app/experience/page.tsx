@@ -7,7 +7,6 @@ import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import Link from "next/link";
 import { Undo2 } from "lucide-react";
 
-
 async function fetchData(): Promise<GitHubContributionsResponse> {
   try {
     const service = new GitHubService();
@@ -23,10 +22,10 @@ export default async function Experience() {
   return (
     <GitHubActivityProvider>
       <div className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white transition-colors">
-        <div className="max-w-7xl mx-auto px-6 sm:px-6 py-12">
+        <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-[7fr_auto_3fr] gap-12">
             {/* Left Section - Scrollable */}
-            <div className="lg:pr-12 order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
+            <div className=" order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
               <main className="pt-4">
                 <div className="flex justify-between items-center">
                   <h2 className="text-2xl sm:text-3xl font-bold flex gap-x-2 mb-8 text-black dark:text-white tracking-tight inter-700">

@@ -37,6 +37,7 @@ export default function Header() {
     <nav className="flex flex-wrap gap-x-3 gap-y-1 mb-12 font-mono text-sm tracking-tight">
       <Link
         href="/"
+        prefetch
         className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
       >
         <span className="text-neutral-700">[</span>
@@ -48,6 +49,7 @@ export default function Header() {
       </Link>
       <Link
         href="/projects"
+        prefetch
         className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
       >
         <span className="text-neutral-700">[</span>
@@ -59,6 +61,7 @@ export default function Header() {
       </Link>
       <Link
         href="/blog"
+        prefetch
         className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
       >
         <span className="text-neutral-700">[</span>
@@ -70,6 +73,7 @@ export default function Header() {
       </Link>
       <Link
         href="/experience"
+        prefetch
         className="transition-colors group whitespace-nowrap text-neutral-900 dark:text-neutral-100 hover:text-black dark:hover:text-white"
       >
         <span className="text-neutral-700">[</span>

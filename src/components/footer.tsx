@@ -9,12 +9,12 @@ import { SOCIAL_DATA } from "@/shared/constants/social-data";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-transparent py-8 sm:mx-auto   md:px-8 relative  text-sm text-gray-400 mx-auto">
-      <div className="space-y-2 gap-y-2 mb-2 text-sm flex items-center justify-center md:block">
+    <footer className="w-full bg-transparent py-8 relative text-sm text-gray-400 mx-auto">
+      <div className="space-y-2 mb-2 text-sm flex items-center justify-center md:block">
         <TextAnimate>connect with me?</TextAnimate>
       </div>
       <div className="container mx-auto flex flex-row items-center md:flex-row justify-center md:block">
-        <div className="flex flex-row sm:flex gap-4 z-10 mb-4 sm:mb-0 justify-center sm:justify-start">
+        <div className="flex flex-row sm:flex gap-4 z-10 justify-center sm:justify-start">
           <SocialTooltip
             label={SOCIAL_DATA.GITHUB.platform}
             username={SOCIAL_DATA.GITHUB.username}

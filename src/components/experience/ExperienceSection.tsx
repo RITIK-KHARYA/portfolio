@@ -5,7 +5,7 @@ import { EXPERIENCE_DATA, EXPERIENCE_COMPANIES } from "@/shared/data/experience"
 
 export function ExperienceSection() {
   return (
-    <section className="mb-14 max-w-full">
+    <section className="mb-12 max-w-full">
    
       
       <div className="space-y-12">
@@ -28,7 +28,7 @@ export function ExperienceSection() {
               </div>
 
               {/* Achievement Cards Grid - Tighter spacing for sharp look */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {companyAchievements.map((achievement) => (
                   <ExperienceCard key={achievement.id} achievement={achievement} />
                 ))}

@@ -5,6 +5,8 @@ import { RightSidebar } from "@/components/layout/RightSidebar";
 import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
 import Link from "next/link";
 import { Undo2 } from "lucide-react";
+import { BlogCard } from "@/features/blog";
+import { getAllBlogPosts } from "@/shared/data/blog";
 
 async function fetchData(): Promise<GitHubContributionsResponse> {
   try {
@@ -18,13 +20,15 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
 
 export default async function Blog() {
   const data = await fetchData();
+  const posts = getAllBlogPosts();
+
   return (
     <GitHubActivityProvider>
       <div className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white transition-colors">
-        <div className="max-w-7xl mx-auto px-6 sm:px-6 py-12">
+        <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-[7fr_auto_3fr] gap-12">
             {/* Left Section - Scrollable */}
-            <div className="lg:pr-12 order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
+            <div className=" order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
               <main className="pt-4">
                 <div className="flex justify-between items-center">
                   <h2 className="text-2xl sm:text-3xl font-bold flex gap-x-2 mb-8 text-black dark:text-white tracking-tight inter-700">
@@ -40,9 +44,18 @@ export default async function Blog() {
                     </Link>
                   </p>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400">
-                  No blog posts yet. Check back soon!
-                </p>
+
+                {posts.length > 0 ? (
+                  <div className="grid grid-cols-1 lg:flex lg:flex-col lg:space-y-3 lg:w-full gap-4">
+                    {posts.map((post) => (
+                      <BlogCard key={post.id} post={post} />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-gray-600 dark:text-gray-400">
+                    No blog posts yet. Check back soon!
+                  </p>
+                )}
               </main>
             </div>
 
