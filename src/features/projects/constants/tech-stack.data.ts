@@ -1,4 +1,3 @@
-import React from "react";
 import C from "@/components/logos/c++";
 import Clerk from "@/components/logos/clerk";
 import CSS from "@/components/logos/css";

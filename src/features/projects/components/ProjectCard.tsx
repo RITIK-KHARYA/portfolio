@@ -1,7 +1,7 @@
 import { MoveUpRight, GithubIcon } from "lucide-react";
 import { Project } from "@/shared/types";
 
-interface ProjectCardProps extends Project {}
+type ProjectCardProps = Project;
 
 export function ProjectCard({
   name,
@@ -11,7 +11,7 @@ export function ProjectCard({
   status,
 }: ProjectCardProps) {
   return (
-    <div className="w-[22rem] h-48 border bg-neutral-900 border-neutral-800 relative rounded-md p-4 shadow-md transition hover:shadow-neutral-800/20 group">
+    <div className="w-[22rem] h-48 border bg-white dark:bg-black border-gray-300 dark:border-gray-700 relative rounded-md p-4 shadow-sm dark:shadow-none transition hover:shadow-md dark:hover:border-gray-600 group">
       {[
         "top-0 left-0",
         "top-0 right-0",
@@ -20,7 +20,7 @@ export function ProjectCard({
       ].map((pos, idx) => (
         <div
           key={idx}
-          className={`absolute w-2 h-2 border-neutral-700 group-hover:border-neutral-500 ${pos} ${
+          className={`absolute w-2 h-2 border-gray-400 dark:border-gray-600 group-hover:border-gray-600 dark:group-hover:border-gray-500 ${pos} ${
             pos.includes("top") ? "border-t" : "border-b"
           } ${pos.includes("left") ? "border-l" : "border-r"}`}
         />
@@ -32,20 +32,22 @@ export function ProjectCard({
             href={projectLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white text-lg font-semibold hover:underline"
+            className="text-black dark:text-white text-lg font-semibold hover:underline"
           >
             {name}
             <MoveUpRight
               size={16}
-              className="inline-flex ml-4 text-neutral-400"
+              className="inline-flex ml-4 text-gray-500 dark:text-gray-400"
             />
           </a>
           {status && (
-            <p className="text-orange-400 text-xs flex items-center justify-end animate-pulse">
+            <p className="text-orange-500 dark:text-orange-400 text-xs flex items-center justify-end animate-pulse">
               {status}
             </p>
           )}
-          <p className="text-sm text-gray-400 mt-4">{description}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
+            {description}
+          </p>
         </div>
 
         <div className="flex justify-start">
@@ -53,7 +55,7 @@ export function ProjectCard({
             href={githubLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gray-400 hover:text-white transition"
+            className="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition"
             aria-label="GitHub Link"
           >
             <GithubIcon size={16} />
@@ -63,4 +65,3 @@ export function ProjectCard({
     </div>
   );
 }
-

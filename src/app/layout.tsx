@@ -2,14 +2,14 @@ import type React from "react";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
 import { ScheduleCallButton } from "@/features/calendar";
 import { SITE_METADATA } from "@/shared/constants/metadata";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 const geist = Geist_Mono({
   subsets: ["latin"],
 });
-
 export const metadata: Metadata = {
   title: SITE_METADATA.title,
   description: SITE_METADATA.description,
@@ -36,18 +36,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geist.className} min-h-screen bg-no-repeat bg-cover bg-center`}
-        suppressHydrationWarning
-        style={{
-          backgroundImage: 'url("/back4.png")',
-          backgroundAttachment: "fixed",
-        }}
-      >
-        {children}
-        <Footer />
-        <ScheduleCallButton />
+    <html lang="en" suppressHydrationWarning className="custom-theme">
+      <body className={geist.className}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="custom"
+          value={{
+            light: "light",
+            dark: "dark",
+          }}
+          enableSystem
+          disableTransitionOnChange
+        >
+          <ThemeToggle />
+          {children}
+
+          <ScheduleCallButton />
+        </ThemeProvider>
       </body>
     </html>
   );

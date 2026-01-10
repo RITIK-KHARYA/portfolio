@@ -8,21 +8,24 @@ export function TechStackMarquee() {
   const secondHalf = TECH_STACK.slice(Math.ceil(TECH_STACK.length / 2));
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
-      <Marquee pauseOnHover className="[--duration:30s]">
+    <div className="relative flex w-full max-w-full flex-col items-center justify-center overflow-hidden">
+      <Marquee pauseOnHover className="">
         {firstHalf.map((tech) => (
           <div
             key={tech.name}
-            className="flex items-center rounded-full text-xs bg-transparent px-4"
+            className="flex items-center rounded-full text-xs bg-transparent px-4 text-gray-700 dark:text-gray-300"
           >
             <tech.image />
             <span className="capitalize ml-2">{tech.name}</span>
           </div>
         ))}
       </Marquee>
-      <Marquee pauseOnHover className="[--duration:30s]" reverse>
+      <Marquee pauseOnHover className="" reverse>
         {secondHalf.map((tech) => (
-          <div key={tech.name} className="flex items-center px-4 text-xs">
+          <div
+            key={tech.name}
+            className="flex items-center px-4 text-xs text-gray-700 dark:text-gray-300"
+          >
             <tech.image />
             <span className="capitalize ml-2">{tech.name}</span>
           </div>
@@ -33,4 +36,3 @@ export function TechStackMarquee() {
     </div>
   );
 }
-

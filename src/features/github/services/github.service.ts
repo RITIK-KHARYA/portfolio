@@ -3,7 +3,6 @@ import { GitHubContributionsResponse } from "@/shared/types";
 import {
   API_ENDPOINTS,
   API_BASE_URL,
-  EXTERNAL_APIS,
 } from "@/shared/constants/api";
 
 export class GitHubService {
@@ -26,4 +25,3 @@ export class GitHubService {
     );
   }
 }
-
