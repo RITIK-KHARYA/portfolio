@@ -15,11 +15,11 @@ export function NameSection() {
         {/* Left Section: Avatar and Name */}
         <div className="flex items-center gap-2 sm:gap-4">
           <Image
-            src="/avatar2.png"
+            src="/itsmebitch.jpg"
             alt="Ritik Kharya avatar"
             width={100}
             height={100}
-            className="rounded-lg object-cover p-2 border border-neutral-400/40 shadow-[0_0_10px_0_rgba(0,0,0,0.1)] backdrop-blur-sm bg-white dark:bg-black"
+            className="rounded-md object-cover shadow-[0_0_10px_0_rgba(0,0,0,0.1)] backdrop-blur-sm bg-white dark:bg-black"
           />
 
           <span className="text-xl sm:text-2xl font-bold animate-fade-in text-black dark:text-neutral-200 flex flex-col items-start">

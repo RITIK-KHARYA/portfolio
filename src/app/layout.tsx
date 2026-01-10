@@ -11,9 +11,39 @@ const geist = Geist_Mono({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
-  title: SITE_METADATA.title,
+  title: {
+    default: SITE_METADATA.title,
+    template: `%s | ${SITE_METADATA.title}`,
+  },
   description: SITE_METADATA.description,
   metadataBase: new URL(SITE_METADATA.url),
+  keywords: [
+    "Ritik Kharya",
+    "Portfolio",
+    "Software Engineer",
+    "Fullstack Developer",
+    "Projects",
+    "Blog",
+    "Next.js",
+    "React",
+    "Tech",
+    "Open Source",
+  ],
+  authors: [{ name: "Ritik Kharya", url: SITE_METADATA.url }],
+  creator: "Ritik Kharya",
+  publisher: "Ritik Kharya",
+  applicationName: SITE_METADATA.title,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
@@ -21,13 +51,29 @@ export const metadata: Metadata = {
     siteName: SITE_METADATA.title,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: ``,
+        width: 1200,
+        height: 630,
+        alt: SITE_METADATA.title,
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
     creator: SITE_METADATA.twitterHandle,
+    images: [`${SITE_METADATA.url}/og-image.png`],
   },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  category: "technology",
 };
 
 export default function RootLayout({
