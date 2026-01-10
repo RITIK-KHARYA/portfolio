@@ -1,25 +1,15 @@
 "use client";
 
 import { memo } from "react";
-import { ActivityCube } from "./ActivityCube";
 import { CubeContainer } from "./CubeContainer";
 import { GitHubData } from "@/shared/types";
-import { useTheme } from "next-themes";
-import { useGitHubActivity } from "./GitHubActivityProvider";
 
 interface ActivityCubeWrapperProps {
   data: GitHubData;
   total: number;
 }
 
-export const ActivityCubeWrapper = memo(function ActivityCubeWrapper({ data, total }: ActivityCubeWrapperProps) {
-  const { showCalendar, setShowCalendar } = useGitHubActivity();
-  const { theme } = useTheme();
-  const isDark = theme === "dark" || (typeof document !== "undefined" && document.documentElement.classList.contains("dark"));
-
-  const handleToggle = () => {
-    setShowCalendar(!showCalendar);
-  };
+export const ActivityCubeWrapper = memo(function ActivityCubeWrapper({ data: _data, total: _total }: ActivityCubeWrapperProps) {
 
   return (
     <div className="w-full lg:h-[400px] dark:bg-black bg-white rounded-lg overflow-hidden relative transition-colors">

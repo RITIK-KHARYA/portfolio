@@ -1,11 +1,9 @@
 "use client";
 
 import { ScrambleText } from "../animations/ScrambleText";
-import { ThemeToggle } from "./ThemeToggle";
 import { TimeDisplay } from "./TimeDisplay";
 import { MapPin, Timer } from "lucide-react";
 import Image from "next/image";
-import Waves from "../Waves";
 import { AestheticWavesBackground } from "../aestheticwavesbackground";
 
 export function NameSection() {

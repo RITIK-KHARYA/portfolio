@@ -19,6 +19,8 @@ export function ActivityCube({ data, total }: ActivityCubeProps) {
     count: number;
     date: string;
   } | null>(null);
+  const hoveredVertexRef = useRef(hoveredVertex);
+  hoveredVertexRef.current = hoveredVertex;
 
   // Create a map of date -> contribution count for quick lookup
   const contributionMap = useMemo(() => {
@@ -42,9 +44,6 @@ export function ActivityCube({ data, total }: ActivityCubeProps) {
   }, []);
 
   // Get contribution count for a specific date
-  const getContributionCount = (date: string): number => {
-    return contributionMap.get(date) || 0;
-  };
 
   // Calculate color based on contribution count
   const getColorForCount = (count: number, isDark: boolean): string => {
@@ -177,6 +176,10 @@ export function ActivityCube({ data, total }: ActivityCubeProps) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
+    const getContributionCount = (date: string): number => {
+      return contributionMap.get(date) || 0;
+    };
+
     let lastTime = performance.now();
     const targetFps = 60;
     const frameTime = 1000 / targetFps;
@@ -300,15 +303,15 @@ export function ActivityCube({ data, total }: ActivityCubeProps) {
       // Update hover state (only if changed)
       if (
         !currentHovered &&
-        hoveredVertex !== null
+        hoveredVertexRef.current !== null
       ) {
         setHoveredVertex(null);
       } else if (
         currentHovered &&
-        (!hoveredVertex ||
-          hoveredVertex.x !== currentHovered.x ||
-          hoveredVertex.y !== currentHovered.y ||
-          hoveredVertex.count !== currentHovered.count)
+        (!hoveredVertexRef.current ||
+          hoveredVertexRef.current.x !== currentHovered.x ||
+          hoveredVertexRef.current.y !== currentHovered.y ||
+          hoveredVertexRef.current.count !== currentHovered.count)
       ) {
         setHoveredVertex(currentHovered);
       }

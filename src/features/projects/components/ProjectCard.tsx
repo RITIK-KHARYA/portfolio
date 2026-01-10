@@ -1,7 +1,7 @@
 import { MoveUpRight, GithubIcon } from "lucide-react";
 import { Project } from "@/shared/types";
 
-interface ProjectCardProps extends Project {}
+type ProjectCardProps = Project;
 
 export function ProjectCard({
   name,

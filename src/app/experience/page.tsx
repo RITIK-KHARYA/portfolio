@@ -17,6 +17,8 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
   }
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function Experience() {
   const data = await fetchData();
   return (

@@ -1,4 +1,3 @@
-import { ProjectCard } from "@/features/projects";
 import { MY_PROJECTS, CLIENT_PROJECTS } from "@/features/projects";
 import { GitHubService } from "@/features/github";
 import { GitHubContributionsResponse } from "@/shared/types";
@@ -19,6 +18,8 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
     return { data: { contributions: [] }, total: 0 };
   }
 }
+
+export const dynamic = 'force-dynamic';
 
 export default async function Projects() {
   const data = await fetchData();

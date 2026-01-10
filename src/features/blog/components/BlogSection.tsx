@@ -2,13 +2,12 @@ import { ArrowUpRight } from "lucide-react";
 import { BlogPost } from "@/shared/types";
 import { ROUTES } from "@/shared/constants/routes";
 
-interface BlogSectionProps extends BlogPost {}
+type BlogSectionProps = BlogPost;
 
 export function BlogSection({
   title,
   description,
   createdAt,
-  linkId,
 }: BlogSectionProps) {
   return (
     <a

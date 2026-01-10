@@ -18,6 +18,8 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
   }
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function Blog() {
   const data = await fetchData();
   const posts = getAllBlogPosts();

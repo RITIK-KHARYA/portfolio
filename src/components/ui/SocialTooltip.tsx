@@ -24,7 +24,7 @@ export function SocialTooltip({
   side = "top",
   username,
   description,
-  theme = "github",
+  theme: _theme,
 }: SocialTooltipProps) {
   return (
     <TooltipProvider delayDuration={100} skipDelayDuration={0}>

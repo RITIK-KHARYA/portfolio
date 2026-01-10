@@ -116,7 +116,6 @@ export function CubeContainer() {
       const isDark =
         theme === "dark" || document.documentElement.classList.contains("dark");
       const bgColor = isDark ? "#0a0a0a" : "#ffffff";
-      const textColor = isDark ? "rgba(255, 255, 255, " : "rgba(0, 0, 0, ";
 
       if (ctx) {
         ctx.fillStyle = bgColor;

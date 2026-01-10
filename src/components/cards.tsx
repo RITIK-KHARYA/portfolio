@@ -1,8 +1,5 @@
-import { Github } from "lucide";
 import {
-  ArrowBigRight,
   GithubIcon,
-  MoveRightIcon,
   MoveUpRight,
 } from "lucide-react";
 

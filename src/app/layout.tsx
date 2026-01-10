@@ -1,17 +1,13 @@
 import type React from "react";
 import "./globals.css";
 import type { Metadata } from "next";
-import { Geist_Mono, Geist } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import { ScheduleCallButton } from "@/features/calendar";
 import { SITE_METADATA } from "@/shared/constants/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 const geist = Geist_Mono({
-  subsets: ["latin"],
-});
-
-const geistSans = Geist({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
