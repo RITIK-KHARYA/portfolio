@@ -8,6 +8,9 @@ import { RightSidebar } from "@/components/layout/RightSidebar";
 import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
 import Link from "next/link";
 import { Undo2 } from "lucide-react";
+import type { Metadata } from "next";
+import { SITE_METADATA } from "@/shared/constants/metadata";
+import { getItemListSchema } from "@/lib/schemas";
 
 async function fetchData(): Promise<GitHubContributionsResponse> {
   try {
@@ -21,10 +24,46 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
 
 export const dynamic = 'force-dynamic';
 
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Explore projects by Ritik Kharya - fullstack web applications built with Next.js, React, TypeScript, and modern web technologies. Open source projects and client work showcasing software engineering skills.",
+  openGraph: {
+    title: "Projects | " + SITE_METADATA.title,
+    description:
+      "Explore projects by Ritik Kharya - fullstack web applications built with Next.js, React, TypeScript, and modern web technologies.",
+    url: `${SITE_METADATA.url}/projects`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | " + SITE_METADATA.title,
+    description:
+      "Explore projects by Ritik Kharya - fullstack web applications built with Next.js, React, TypeScript, and modern web technologies.",
+  },
+  alternates: {
+    canonical: `${SITE_METADATA.url}/projects`,
+  },
+};
+
 export default async function Projects() {
   const data = await fetchData();
+  const allProjects = [...MY_PROJECTS, ...CLIENT_PROJECTS];
+  
+  const itemListSchema = getItemListSchema(
+    allProjects.map((project) => ({
+      name: project.name,
+      description: project.description,
+      url: project.projectLink,
+    }))
+  );
+
   return (
     <GitHubActivityProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
       <div className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white transition-colors">
         <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-[7fr_auto_3fr] gap-12">

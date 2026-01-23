@@ -6,6 +6,7 @@ import { VerticalDivider } from "@/components/layout/VerticalDivider";
 import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
 import { GitHubActivitySection } from "@/components/layout/GitHubActivitySection";
 import { RightSidebar } from "@/components/layout/RightSidebar";
+import HomeExperienceSection, {  } from "@/components/experience/HomeExperienceSection";
 
 async function fetchData(): Promise<GitHubContributionsResponse> {
   const service = new GitHubService();
@@ -16,7 +17,7 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
   }
 }
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const data = await fetchData();
@@ -25,24 +26,28 @@ export default async function Home() {
     <GitHubActivityProvider>
       <main className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white">
         {/* ONLY top + bottom spacing */}
-        <div className="max-w-7xl mx-auto my-auto px-6 py-12">
+        <div className="max-w-7xl mx-auto my-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_360px] gap-12">
             {/* Left */}
-            <section className="lg:h-screen lg:overflow-y-auto">
+            <section className="lg:h-screen lg:overflow-y-auto py-12">
               <NameSection />
 
-              <p className="mt-0 mb-12 max-w-2xl text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-400">
-                I&apos;m a 19 y/o cs undergrad student. I love building things
-                and solving problems. Mostly living in the terminal, building
-                cool websites, learning CS theory, typing on monkeytype,
-                watching movies, or stalking designers 🤠.
+              <p className="mt-0 mb-12 w-full text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-400">
+                I&apos;m a 20 y/o cs undergrad student. I love building things and
+                solving problems. Mostly living in the terminal, building cool
+                websites, learning CS theory, typing on monkeytype, watching
+                movies, or stalking designers 🤠.
               </p>
 
               <GitHubActivitySection data={data.data} total={data.total} />
 
+            
+
               <div className="mt-12">
                 <TechStackMarquee />
               </div>
+
+                <HomeExperienceSection />
 
               <div className="mt-12">
                 <ProjectSwitchTabs />
@@ -66,8 +71,8 @@ export default async function Home() {
               <VerticalDivider />
             </div>
 
-            {/* Right */}
-            <aside className="lg:sticky lg:top-10">
+            {/* Right — FIXED & NON-SCROLLABLE */}
+            <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(1.5rem,calc((100vw-80rem)/2))] w-[360px]">
               <RightSidebar data={data} />
             </aside>
           </div>

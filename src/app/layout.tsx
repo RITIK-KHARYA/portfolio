@@ -6,6 +6,7 @@ import { ScheduleCallButton } from "@/features/calendar";
 import { SITE_METADATA } from "@/shared/constants/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { getPersonSchema } from "@/lib/schemas";
 
 const geist = Geist_Mono({
   subsets: ["latin"],
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: ``,
+        url: `${SITE_METADATA.url}/og-image.png`,
         width: 1200,
         height: 630,
         alt: SITE_METADATA.title,
@@ -74,6 +75,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   category: "technology",
+  alternates: {
+    canonical: SITE_METADATA.url,
+  },
 };
 
 export default function RootLayout({
@@ -81,16 +85,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const personSchema = getPersonSchema();
+
   return (
     <html lang="en" suppressHydrationWarning className="custom-theme">
       <body className={geist.className}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         <ThemeProvider
           attribute="class"
-          defaultTheme="custom"
-          value={{
-            light: "light",
-            dark: "dark",
-          }}
+        defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >

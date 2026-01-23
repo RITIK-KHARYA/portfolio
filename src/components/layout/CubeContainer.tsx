@@ -178,7 +178,7 @@ export function CubeContainer() {
   }, [theme]);
 
   return (
-    <div className="w-full lg:h-[400px] pt-10 dark:bg-neutral-950 rounded-lg overflow-hidden relative transition-colors">
+    <div className="w-full lg:h-[400px] dark:bg-neutral-950 rounded-lg overflow-hidden relative transition-colors">
       <canvas ref={canvasRef} className="w-full h-full" />
     </div>
   );

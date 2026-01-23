@@ -6,6 +6,8 @@ import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvid
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import Link from "next/link";
 import { Undo2 } from "lucide-react";
+import type { Metadata } from "next";
+import { SITE_METADATA } from "@/shared/constants/metadata";
 
 async function fetchData(): Promise<GitHubContributionsResponse> {
   try {
@@ -18,6 +20,28 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
 }
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: "Experience",
+  description:
+    "Professional experience and work history of Ritik Kharya - internships, freelance projects, and software engineering roles. Learn about my journey in web development and fullstack engineering.",
+  openGraph: {
+    title: "Experience | " + SITE_METADATA.title,
+    description:
+      "Professional experience and work history of Ritik Kharya - internships, freelance projects, and software engineering roles.",
+    url: `${SITE_METADATA.url}/experience`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Experience | " + SITE_METADATA.title,
+    description:
+      "Professional experience and work history of Ritik Kharya - internships, freelance projects, and software engineering roles.",
+  },
+  alternates: {
+    canonical: `${SITE_METADATA.url}/experience`,
+  },
+};
 
 export default async function Experience() {
   const data = await fetchData();

@@ -212,6 +212,13 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer utilities {
   /* Border Utilities */
   .border-default {

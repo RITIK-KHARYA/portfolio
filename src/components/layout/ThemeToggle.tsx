@@ -29,6 +29,7 @@ export function ThemeToggle() {
           width={64}
           height={96}
           priority
+          style={{ width: "auto", height: "auto" }}
           className={clsx(
             "transition-all duration-300",
             theme === "dark"

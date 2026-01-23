@@ -35,7 +35,7 @@ export const RightSidebar = memo(function RightSidebar({
       </div>
 
       {/* Footer behaves like page footer on mobile */}
-      <div className="mt-12 lg:mt-auto flex justify-center">
+      <div className="mt-12 lg:my-[calc((100%-100%)/2+20px)] flex justify-center">
         <Footer />
       </div>
     </div>
