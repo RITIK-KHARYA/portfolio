@@ -5,6 +5,7 @@ import { GitHubContributionsResponse } from "@/shared/types";
 import Header from "./Header";
 import { ActivityCubeWrapper } from "./ActivityCubeWrapper";
 import Footer from "@/components/footer";
+import SpotifyEmbed from "../spotifiy/spotifyEmbed";
 
 interface RightSidebarProps {
   data: GitHubContributionsResponse;
@@ -27,8 +28,9 @@ export const RightSidebar = memo(function RightSidebar({
         <Header />
       </div>
 
-      {/* Divider only on desktop */}
-      <div className="hidden lg:block w-full border-t border-dashed border-gray-300 dark:border-gray-700" />
+  
+
+      {/* <SpotifyEmbed/> */}
 
       <div className="mt-12 lg:mt-auto">
         <ActivityCubeWrapper data={data.data} total={data.total} />

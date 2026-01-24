@@ -34,7 +34,9 @@ export default function Header() {
   }, [router]);
 
   return (
-    <nav className="flex flex-wrap gap-x-3 gap-y-1 mb-12 font-mono text-sm tracking-tight">
+<>
+ <nav className="flex w-full items-center justify-evenly gap-y-1 mb-5 font-mono text-sm tracking-tight">
+
       <Link
         href="/"
         prefetch
@@ -83,6 +85,9 @@ export default function Header() {
         <span className="text-neutral-700">]</span>
         <span className="ml-0.5">experience</span>
       </Link>
+      
     </nav>
+    <hr className="border-gray-300 border-dashed w-full dark:border-gray-700" />
+ </>
   );
 }

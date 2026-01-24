@@ -16,8 +16,7 @@ export default function HomeExperienceSection() {
 
       {/* Timeline */}
       <ul className="relative pl-6 space-y-8">
-        {/* Spine */}
-        <span className="absolute left-[5px] top-1 bottom-1 w-px bg-black/15 dark:bg-white/15" />
+  
 
         {EXPERIENCE_DATA.map(({ company, role, website }, idx) =>
           company.length > 0 ? (

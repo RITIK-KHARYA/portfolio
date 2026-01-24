@@ -72,7 +72,7 @@ export default async function Home() {
             </div>
 
             {/* Right — FIXED & NON-SCROLLABLE */}
-            <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(1.5rem,calc((100vw-80rem)/2))] w-[360px]">
+            <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(0.5rem,calc((100vw-80rem)/1.5))] w-[360px]">
               <RightSidebar data={data} />
             </aside>
           </div>
