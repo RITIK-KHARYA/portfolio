@@ -9,6 +9,12 @@ export interface PersonSchema {
   description?: string;
   sameAs?: string[];
   image?: string;
+  gender?: string;
+  knowsAbout?: string[];
+  alumniOf?: {
+    "@type": string;
+    name: string;
+  };
 }
 
 export interface ArticleSchema {
@@ -69,9 +75,24 @@ export function getPersonSchema(): PersonSchema {
     url: SITE_METADATA.url,
     jobTitle: "Software Engineer & Fullstack Developer",
     description: SITE_METADATA.description,
+    gender: "Male",
+    knowsAbout: [
+      "Software Engineering",
+      "Fullstack Development",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Web Design",
+    ],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Computer Science Undergrad",
+    },
     sameAs: [
       `https://twitter.com/${SITE_METADATA.twitterHandle.replace("@", "")}`,
       `https://github.com/${SITE_METADATA.twitterHandle.replace("@", "")}`,
+      "https://linkedin.com/in/ritikkharya",
     ],
     image: `${SITE_METADATA.url}/itsmebitch.jpg`,
   };
