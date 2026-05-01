@@ -2,12 +2,14 @@ import { MetadataRoute } from "next";
 import { SITE_METADATA } from "@/shared/constants/metadata";
 
 export default function robots(): MetadataRoute.Robots {
+  const baseUrl = SITE_METADATA.url;
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
+      disallow: "/private/", // Example disallowed path
     },
-    sitemap: `${SITE_METADATA.url}/sitemap.xml`,
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

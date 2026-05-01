@@ -15,7 +15,7 @@ export function ContributionCalendar({
   const [current, setCurrent] = useState<Activity | null>(null);
   const text = useMemo(() => {
     if (!current) {
-      return `${total} contributions in 2025`;
+      return `${total} contributions in 2025-2026`;
     }
     return `${current.count} contributions on ${current.date}`;
   }, [current, total]);

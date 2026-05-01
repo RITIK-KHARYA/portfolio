@@ -6,7 +6,9 @@ import { VerticalDivider } from "@/components/layout/VerticalDivider";
 import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
 import { GitHubActivitySection } from "@/components/layout/GitHubActivitySection";
 import { RightSidebar } from "@/components/layout/RightSidebar";
-import HomeExperienceSection, {  } from "@/components/experience/HomeExperienceSection";
+import HomeExperienceSection from "@/components/experience/HomeExperienceSection";
+import { BlogCard } from "@/features/blog";
+import { getAllBlogPosts } from "@/shared/data/blog";
 
 async function fetchData(): Promise<GitHubContributionsResponse> {
   const service = new GitHubService();
@@ -21,6 +23,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const data = await fetchData();
+  const topBlogs = getAllBlogPosts().slice(0, 2);
 
   return (
     <GitHubActivityProvider>
@@ -48,6 +51,7 @@ export default async function Home() {
               </div>
 
                 <HomeExperienceSection />
+                {/* <ExperienceHighlightCards /> */}
 
               <div className="mt-12">
                 <ProjectSwitchTabs />
@@ -63,6 +67,11 @@ export default async function Home() {
                   Writing about learning, experiences, travel, design thoughts
                   and optimizations.
                 </p>
+                <div className="mt-6 grid grid-cols-1 gap-4">
+                  {topBlogs.map((post) => (
+                    <BlogCard key={post.id} post={post} />
+                  ))}
+                </div>
               </div>
             </section>
 
@@ -72,7 +81,7 @@ export default async function Home() {
             </div>
 
             {/* Right — FIXED & NON-SCROLLABLE */}
-            <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(0.5rem,calc((100vw-80rem)/1.5))] w-[360px]">
+            <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(0.5rem,calc((100vw-80rem)/1.7))] w-[360px]">
               <RightSidebar data={data} />
             </aside>
           </div>

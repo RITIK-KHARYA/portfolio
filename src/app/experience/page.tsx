@@ -48,11 +48,11 @@ export default async function Experience() {
   return (
     <GitHubActivityProvider>
       <div className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white transition-colors">
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[7fr_auto_3fr] gap-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_360px] gap-12">
             {/* Left Section - Scrollable */}
-            <div className=" order-2 lg:order-1 lg:h-screen lg:overflow-y-auto max-w-full">
-              <main className="pt-4">
+            <div className="lg:h-screen lg:overflow-y-auto overscroll-contain py-12 pr-2">
+              <main>
                 <div className="flex justify-between items-center">
                   <h2 className="text-2xl sm:text-3xl font-bold flex gap-x-2 mb-8 text-black dark:text-white tracking-tight inter-700">
                     <span className="text-black-400 dark:text-green-500">
@@ -72,15 +72,14 @@ export default async function Experience() {
             </div>
 
             {/* Vertical Divider */}
-            <div
-              className="hidden lg:block order-2"
-              style={{ minHeight: "100vh" }}
-            >
+            <div className="hidden lg:block">
               <VerticalDivider />
             </div>
 
             {/* Right Section - Fixed */}
-            <RightSidebar data={data} />
+            <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(0.5rem,calc((100vw-80rem)/1.7))] w-[360px]">
+              <RightSidebar data={data} />
+            </aside>
           </div>
         </div>
       </div>
