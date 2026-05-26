@@ -6,8 +6,6 @@ import { EXPERIENCE_DATA, EXPERIENCE_COMPANIES } from "@/shared/data/experience"
 export function ExperienceSection() {
   return (
     <section className="mb-12 max-w-full">
-   
-      
       <div className="space-y-12">
         {EXPERIENCE_COMPANIES.map((company) => {
           const companyAchievements = EXPERIENCE_DATA.filter(
