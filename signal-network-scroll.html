@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signal network hero (scroll)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #000;
+    --fg: #fff;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --track-length: 400vh;   /* how much scroll the whole sequence takes */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+
+  /* Tall track gives scroll distance. Stage pins inside it. */
+  .track {
+    position: relative;
+    height: var(--track-length);
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
+  }
+
+  .network {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .headline {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    max-width: 15em;
+    font: 500 clamp(1.5rem, 3.4vw, 2.5rem) / 1.2 var(--font);
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-wrap: balance;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .word {
+    display: inline-block;
+    white-space: pre;
+    /* opacity + blur are written per frame from scroll progress */
+    opacity: 0.2;
+    filter: blur(7px);
+    will-change: opacity, filter;
+  }
+  .word[data-instant] { opacity: 1; filter: none; }
+
+  .after {
+    position: relative;
+    min-height: 60vh;
+    display: grid;
+    place-items: center;
+    padding: 96px 24px;
+    background: var(--bg);
+    font: 500 1rem / 1.5 var(--font);
+    color: rgba(255, 255, 255, 0.45);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .word { opacity: 1; filter: none; }
+  }
+</style>
+</head>
+<body>
+  <section class="track" id="track">
+    <div class="stage" id="stage">
+      <canvas class="network" id="network" aria-hidden="true"></canvas>
+      <h1 class="headline" id="headline">Code chunks are just dots until context connects them</h1>
+    </div>
+  </section>
+  <section class="after">Next section goes here.</section>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------------------------------------------------------------- *
+   * Config. All timing is in scroll progress (0 to 1), not seconds.
+   * ---------------------------------------------------------------- */
+  const CONFIG = {
+    iconRatio: 0.55,
+    maxLinkDistance: 190,
+    linksPerNode: 3,
+    drift: 0.12,                      // px per frame at 60fps, ambient motion
+    parallax: 70,                     // px of vertical shift across full scroll, scaled by node depth
+    words:   { start: 0.04, end: 0.5, instant: 2, softness: 0.14 },
+    network: { start: 0.1, end: 0.82, fade: 0.1 },
+    exit:    { start: 0.9 },          // headline eases out as the track ends
+    smoothing: 9,                     // higher = snappier follow of scroll
+    clearZone: { x: 0.34, y: 0.26 },
+  };
+
+  const BRANDS = [
+    { g: "in", c: "#2f86e8", w: 700 },
+    { g: "𝕏",  c: "#e8e8e8", w: 400 },
+    { g: "W",  c: "#bdbdbd", w: 600, f: "serif" },
+    { g: "f",  c: "#3b6fd8", w: 700 },
+    { g: "M",  c: "#ececec", w: 700 },
+    { g: "▶",  c: "#e0352b", w: 400 },
+    { g: "P",  c: "#e4413d", w: 700 },
+    { g: "◉",  c: "#a970ff", w: 400 },
+    { g: "★",  c: "#1fb57a", w: 400 },
+    { g: "♪",  c: "#1ed760", w: 400 },
+    { g: "◐",  c: "#f2f2f2", w: 400 },
+    { g: "▲",  c: "#f5d90a", w: 400 },
+    { g: "◆",  c: "#ff7a2f", w: 400 },
+  ];
+  const DOT_COLORS = ["#ffffff", "#8a8a8a", "#2f86e8", "#e4413d", "#1fb57a", "#ff7a2f"];
+
+  /* ---------------------------------------------------------------- *
+   * Helpers
+   * ---------------------------------------------------------------- */
+  const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+
+  /* ---------------------------------------------------------------- *
+   * Scroll progress, smoothed so the scene glides instead of snapping
+   * ---------------------------------------------------------------- */
+  const track = document.getElementById("track");
+  const stage = document.getElementById("stage");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  let targetProgress = 0;
+  let progress = 0;
+
+  function readScroll() {
+    const rect = track.getBoundingClientRect();
+    const distance = rect.height - window.innerHeight;
+    targetProgress = distance > 0 ? clamp01(-rect.top / distance) : 0;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Headline: one span per word
+   * ---------------------------------------------------------------- */
+  const headline = document.getElementById("headline");
+  const text = headline.textContent.trim();
+  headline.setAttribute("aria-label", text);
+  headline.textContent = "";
+
+  const wordEls = text.split(/\s+/).map((word, i, all) => {
+    const span = document.createElement("span");
+    span.className = "word";
+    span.setAttribute("aria-hidden", "true");
+    if (i < CONFIG.words.instant) span.dataset.instant = "";
+    span.textContent = i < all.length - 1 ? word + " " : word;
+    headline.appendChild(span);
+    return span;
+  });
+
+  function updateHeadline(p) {
+    const { start, end, instant, softness } = CONFIG.words;
+    const revealable = wordEls.length - instant;
+    const span = end - start;
+
+    wordEls.forEach((el, i) => {
+      if (i < instant) return;
+      // Each word owns a slice of the range; slices overlap by `softness`.
+      const k = (i - instant) / revealable;
+      const s = start + k * (span * (1 - softness));
+      const t = easeOutCubic(clamp01((p - s) / (span * (softness + 1 / revealable))));
+      el.style.opacity = (0.2 + 0.8 * t).toFixed(3);
+      el.style.filter = t >= 1 ? "none" : `blur(${((1 - t) * 7).toFixed(2)}px)`;
+    });
+
+    // Fade and lift the headline away as the pinned section ends.
+    const exit = clamp01((p - CONFIG.exit.start) / (1 - CONFIG.exit.start));
+    headline.style.opacity = (1 - exit).toFixed(3);
+    headline.style.transform = `translate3d(0, ${(-exit * 24).toFixed(1)}px, 0)`;
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Network
+   * ---------------------------------------------------------------- */
+  const canvas = document.getElementById("network");
+  const ctx = canvas.getContext("2d");
+
+  let width = 0, height = 0, dpr = 1;
+  let nodes = [];
+
+  function insideClearZone(x, y) {
+    const dx = (x - width / 2) / (width * CONFIG.clearZone.x);
+    const dy = (y - height / 2) / (height * CONFIG.clearZone.y);
+    return dx * dx + dy * dy < 1;
+  }
+
+  function createNode(index, count) {
+    let x, y;
+    do {
+      x = rand(0, width);
+      y = rand(0, height);
+    } while (insideClearZone(x, y));
+
+    const isIcon = Math.random() < CONFIG.iconRatio;
+    const brand = isIcon ? pick(BRANDS) : null;
+    const { start, end } = CONFIG.network;
+
+    return {
+      x, y,
+      vx: rand(-1, 1) * CONFIG.drift,
+      vy: rand(-1, 1) * CONFIG.drift,
+      depth: rand(-1, 1),             // parallax weight, negative moves opposite
+      born: start + (index / count) * (end - start - CONFIG.network.fade) + rand(-0.01, 0.01),
+      size: isIcon ? rand(9, 15) : rand(1.2, 2.6),
+      color: brand ? brand.c : pick(DOT_COLORS),
+      brand,
+      blur: isIcon && Math.random() < 0.18 ? rand(1.5, 3) : 0,
+      // Render position, includes parallax. Set each frame.
+      rx: 0, ry: 0,
+    };
+  }
+
+  function resize() {
+    const rect = stage.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const density = Math.min(1, (width * height) / (1342 * 572));
+    const count = Math.max(24, Math.round(72 * Math.max(density, 0.4)));
+    nodes = Array.from({ length: count }, (_, i) => createNode(i, count));
+  }
+
+  function step(dt, p) {
+    const shift = (p - 0.5) * CONFIG.parallax;
+    for (const n of nodes) {
+      n.x += n.vx * dt * 60;
+      n.y += n.vy * dt * 60;
+
+      if (n.x < -20) n.x = width + 20; else if (n.x > width + 20) n.x = -20;
+      if (n.y < -20) n.y = height + 20; else if (n.y > height + 20) n.y = -20;
+
+      if (insideClearZone(n.x, n.y)) {
+        const dx = n.x - width / 2, dy = n.y - height / 2;
+        const len = Math.hypot(dx, dy) || 1;
+        n.x += (dx / len) * 0.6;
+        n.y += (dy / len) * 0.6;
+      }
+
+      n.rx = n.x;
+      n.ry = n.y + shift * n.depth;
+    }
+  }
+
+  const visibility = (n, p) => easeOutCubic(clamp01((p - n.born) / CONFIG.network.fade));
+
+  function drawLinks(p, globalAlpha) {
+    ctx.lineWidth = 0.6;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      const va = visibility(a, p);
+      if (va === 0) continue;
+
+      const near = [];
+      for (let j = 0; j < nodes.length; j++) {
+        if (i === j) continue;
+        const b = nodes[j];
+        const d = Math.hypot(a.rx - b.rx, a.ry - b.ry);
+        if (d < CONFIG.maxLinkDistance) near.push({ b, d });
+      }
+      near.sort((m, n) => m.d - n.d);
+
+      for (const { b, d } of near.slice(0, CONFIG.linksPerNode)) {
+        const alpha = (1 - d / CONFIG.maxLinkDistance) * 0.22 * Math.min(va, visibility(b, p)) * globalAlpha;
+        if (alpha <= 0.005) continue;
+        ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(a.rx, a.ry);
+        ctx.lineTo(b.rx, b.ry);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawNodes(p, globalAlpha) {
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (const n of nodes) {
+      const v = visibility(n, p);
+      if (v === 0) continue;
+
+      ctx.globalAlpha = v * (n.brand ? 0.9 : 0.7) * globalAlpha;
+      ctx.fillStyle = n.color;
+      ctx.filter = n.blur ? `blur(${n.blur}px)` : "none";
+
+      if (n.brand) {
+        ctx.font = `${n.brand.w} ${n.size}px ${n.brand.f || "Inter, system-ui, sans-serif"}`;
+        ctx.fillText(n.brand.g, n.rx, n.ry);
+      } else {
+        ctx.beginPath();
+        ctx.arc(n.rx, n.ry, n.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.filter = "none";
+    ctx.globalAlpha = 1;
+  }
+
+  function render(p) {
+    const exit = clamp01((p - CONFIG.exit.start) / (1 - CONFIG.exit.start));
+    const globalAlpha = 1 - exit * 0.6;     // network dims, does not vanish
+    ctx.clearRect(0, 0, width, height);
+    drawLinks(p, globalAlpha);
+    drawNodes(p, globalAlpha);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Loop. Runs only while the pinned stage is on screen.
+   * ---------------------------------------------------------------- */
+  let rafId = 0;
+  let last = 0;
+  let onScreen = true;
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    // Frame-rate independent exponential follow.
+    progress += (targetProgress - progress) * (1 - Math.exp(-CONFIG.smoothing * dt));
+    if (Math.abs(targetProgress - progress) < 0.0001) progress = targetProgress;
+
+    step(dt, progress);
+    updateHeadline(progress);
+    render(progress);
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    cancelAnimationFrame(rafId);
+    readScroll();
+
+    if (reducedMotion.matches) {
+      progress = CONFIG.exit.start;    // fully revealed, before exit fade
+      step(0, progress);
+      updateHeadline(progress);
+      render(progress);
+      return;
+    }
+    progress = targetProgress;
+    last = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  /* ---------------------------------------------------------------- *
+   * Wire up
+   * ---------------------------------------------------------------- */
+  window.addEventListener("scroll", readScroll, { passive: true });
+
+  new ResizeObserver(() => {
+    resize();
+    readScroll();
+    if (reducedMotion.matches) start();
+  }).observe(stage);
+
+  // Stop drawing when the track is fully off screen or the tab is hidden.
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    if (reducedMotion.matches) return;
+    if (onScreen && !document.hidden) start(); else cancelAnimationFrame(rafId);
+  }).observe(track);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(rafId);
+    else if (onScreen) start();
+  });
+  reducedMotion.addEventListener("change", start);
+
+  resize();
+  start();
+})();
+</script>
+</body>
+</html>

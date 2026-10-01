@@ -1,23 +1,13 @@
-import {
-  GithubIcon,
-  MoveUpRight,
-} from "lucide-react";
-
-interface CardsProps {
-  ProjectLink: string;
-  ProjectName: string;
-  status?: string;
-  ProjectDescription: string;
-  GithubLinK: string;
-}
+import { GithubIcon, MoveUpRight } from "lucide-react";
+import { Project } from "@/shared/types";
 
 export default function Cards({
-  ProjectLink,
+  name,
+  description,
+  githubLink,
+  projectLink,
   status,
-  ProjectName,
-  ProjectDescription,
-  GithubLinK,
-}: CardsProps) {
+}: Project) {
   return (
     <div className="w-full h-48 border rounded-none bg-white dark:bg-neutral-900 border-gray-300 dark:border-0 relative p-5 shadow-sm dark:shadow-md transition hover:shadow-md dark:hover:shadow-neutral-800/20 group">
       {[
@@ -36,32 +26,38 @@ export default function Cards({
 
       <div className="flex flex-col gap-2 h-full justify-between">
         <div>
-          <a
-            href={ProjectLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-black dark:text-white text-lg font-semibold hover:underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
-          >
-            {ProjectName}
+          {projectLink ? (
+            <a
+              href={projectLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-black dark:text-white text-lg font-semibold hover:underline transition-colors hover:text-gray-700 dark:hover:text-gray-300"
+            >
+              {name}
 
-            <MoveUpRight
-              size={16}
-              className="inline-flex ml-4 text-gray-500 dark:text-neutral-400 group-hover:text-gray-700 dark:group-hover:text-neutral-300 transition-colors"
-            />
-          </a>
+              <MoveUpRight
+                size={16}
+                className="inline-flex ml-4 text-gray-500 dark:text-neutral-400 group-hover:text-gray-700 dark:group-hover:text-neutral-300 transition-colors"
+              />
+            </a>
+          ) : (
+            <p className="text-black dark:text-white text-lg font-semibold">
+              {name}
+            </p>
+          )}
           {status && (
             <p className="text-orange-500 dark:text-orange-400 text-xs flex items-center justify-end animate-pulse">
               {status}
             </p>
           )}
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
-            {ProjectDescription}
+            {description}
           </p>
         </div>
 
         <div className="flex justify-start">
           <a
-            href={GithubLinK}
+            href={githubLink}
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"

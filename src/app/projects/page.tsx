@@ -1,6 +1,10 @@
-import { MY_PROJECTS, CLIENT_PROJECTS } from "@/features/projects";
+import {
+  MY_PROJECTS,
+  CLIENT_PROJECTS,
+  OPEN_SOURCE_PROJECTS,
+} from "@/features/projects";
 import { GitHubService } from "@/features/github";
-import { GitHubContributionsResponse } from "@/shared/types";
+import { GitHubContributionsResponse, Project } from "@/shared/types";
 import GitHub from "@/components/logos/github";
 import { ArrowUpRight, Undo2 } from "lucide-react";
 import { VerticalDivider } from "@/components/layout/VerticalDivider";
@@ -47,7 +51,14 @@ export const metadata: Metadata = {
 
 export default async function Projects() {
   const data = await fetchData();
-  const allProjects = [...MY_PROJECTS, ...CLIENT_PROJECTS];
+
+  const projectGroups = [
+    { label: "My Work", projects: MY_PROJECTS },
+    { label: "Client Work", projects: CLIENT_PROJECTS },
+    { label: "Open Source", projects: OPEN_SOURCE_PROJECTS },
+  ];
+
+  const allProjects = projectGroups.flatMap((group) => group.projects);
 
   const itemListSchema = getItemListSchema(
     allProjects.map((project) => ({
@@ -82,58 +93,39 @@ export default async function Projects() {
                   </p>
                 </div>
 
-                <div className="grid gap-4">
-                  {allProjects.map((project) => (
-                    <div
-                      key={project.name}
-                      className="
-                        group relative rounded-xl p-5 overflow-hidden
-                        bg-gradient-to-b from-neutral-900 to-neutral-950
-                        border border-neutral-800/70
-                        shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_12px_32px_rgba(0,0,0,0.6)]
-                        hover:border-neutral-700
-                        hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_18px_48px_rgba(0,0,0,0.75)]
-                        transition-all duration-300
-                      "
-                    >
-                      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/10" />
+                <section className="mb-12">
+                  <GroupHeading
+                    label={projectGroups[0].label}
+                    count={projectGroups[0].projects.length}
+                    hint="Products I designed, built and shipped end to end"
+                  />
 
-                      <div className="mb-2 flex items-start justify-between gap-3">
-                        <h2 className="text-base font-semibold tracking-tight text-neutral-100">
-                          {project.name}
-                        </h2>
-                        {project.projectLink && (
-                          <a
-                            href={project.projectLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-neutral-400 hover:text-neutral-100 transition"
-                          >
-                            <ArrowUpRight className="h-4 w-4" />
-                          </a>
-                        )}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {projectGroups[0].projects.map((project) => (
+                      <ProjectEntry key={project.name} project={project} />
+                    ))}
+                  </div>
+                </section>
+
+                <div className="grid gap-8 lg:grid-cols-2">
+                  {projectGroups.slice(1).map((group) => (
+                    <section key={group.label}>
+                      <GroupHeading
+                        label={group.label}
+                        count={group.projects.length}
+                        hint={
+                          group.label === "Client Work"
+                            ? "Shipped for teams and founders"
+                            : "Pull requests merged into other people's products"
+                        }
+                      />
+
+                      <div className="grid gap-4">
+                        {group.projects.map((project) => (
+                          <ProjectEntry key={project.name} project={project} />
+                        ))}
                       </div>
-
-                      <p className="mb-4 text-sm leading-relaxed text-neutral-400">
-                        {project.description}
-                      </p>
-
-                      <div className="flex items-center justify-between border-t border-neutral-800/60 pt-4">
-                        <a
-                          href={project.githubLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-neutral-400 hover:text-neutral-100 transition"
-                        >
-                          <GitHub className="h-4 w-4" />
-                        </a>
-                        {project.status && (
-                          <span className="text-[11px] font-medium uppercase tracking-wide text-orange-400">
-                            {project.status}
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                    </section>
                   ))}
                 </div>
               </main>
@@ -152,5 +144,86 @@ export default async function Projects() {
         </div>
       </div>
     </GitHubActivityProvider>
+  );
+}
+
+function GroupHeading({
+  label,
+  count,
+  hint,
+}: {
+  label: string;
+  count: number;
+  hint: string;
+}) {
+  return (
+    <div className="mb-5">
+      <div className="flex items-center gap-3">
+        <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-100">
+          {label}
+        </h3>
+        <span className="rounded-full border border-neutral-800 px-2 py-0.5 text-[10px] font-medium tabular-nums text-neutral-500">
+          {count}
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-r from-neutral-800 to-transparent" />
+      </div>
+      <p className="mt-2 text-xs text-neutral-500">{hint}</p>
+    </div>
+  );
+}
+
+function ProjectEntry({ project }: { project: Project }) {
+  return (
+    <div
+      className="
+        group relative rounded-xl p-5 overflow-hidden h-full
+        bg-gradient-to-b from-neutral-900 to-neutral-950
+        border border-neutral-800/70
+        shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_12px_32px_rgba(0,0,0,0.6)]
+        hover:border-neutral-700
+        hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_18px_48px_rgba(0,0,0,0.75)]
+        transition-all duration-300
+      "
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/10" />
+
+      <div className="mb-2 flex items-start justify-between gap-3">
+        <h2 className="text-base font-semibold tracking-tight text-neutral-100">
+          {project.name}
+        </h2>
+        {project.projectLink && (
+          <a
+            href={project.projectLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.name} live site`}
+            className="text-neutral-400 hover:text-neutral-100 transition"
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        )}
+      </div>
+
+      <p className="mb-4 text-sm leading-relaxed text-neutral-400">
+        {project.description}
+      </p>
+
+      <div className="flex items-center justify-between border-t border-neutral-800/60 pt-4">
+        <a
+          href={project.githubLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.name} source code`}
+          className="text-neutral-400 hover:text-neutral-100 transition"
+        >
+          <GitHub className="h-4 w-4" />
+        </a>
+        {project.status && (
+          <span className="text-[11px] font-medium uppercase tracking-wide text-orange-400">
+            {project.status}
+          </span>
+        )}
+      </div>
+    </div>
   );
 }

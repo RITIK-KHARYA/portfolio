@@ -14,7 +14,7 @@ export class GitHubService {
 
   async getContributions(
     username: string = "ritik-kharya",
-    year: string = "2025"
+    year: string = new Date().getFullYear().toString()
   ): Promise<GitHubContributionsResponse> {
     const params = new URLSearchParams();
     params.set("username", username);

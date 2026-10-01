@@ -6,22 +6,16 @@ export class ApiClient {
   }
 
   async get<T>(endpoint: string, options?: RequestInit): Promise<T> {
-    try {
-      const response = await fetch(`${this.baseUrl}${endpoint}`, {
-        ...options,
-        cache: "no-store",
-      });
+    const response = await fetch(`${this.baseUrl}${endpoint}`, {
+      ...options,
+      signal: options?.signal ?? AbortSignal.timeout(8000),
+    });
 
-      if (!response.ok) {
-        throw new Error(`API Error: ${response.status}`);
-      }
-
-      return response.json();
-    } catch (error) {
-      // During build time, API might not be available
-      // Re-throw to let calling code handle it
-      throw error;
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
     }
+
+    return response.json();
   }
 }
 

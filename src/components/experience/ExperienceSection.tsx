@@ -26,7 +26,7 @@ export function ExperienceSection() {
               </div>
 
               {/* Achievement Cards Grid - Tighter spacing for sharp look */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {companyAchievements.map((achievement) => (
                   <ExperienceCard key={achievement.id} achievement={achievement} />
                 ))}

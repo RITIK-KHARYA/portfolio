@@ -376,7 +376,7 @@ export function ActivityCube({ data, total }: ActivityCubeProps) {
           color: isDark ? "#fff" : "#000",
         }}
       >
-        {total} contributions in 2025-2026
+        {total} contributions in {new Date().getFullYear()}
       </div>
     </div>
   );

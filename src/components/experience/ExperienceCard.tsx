@@ -1,6 +1,10 @@
 "use client";
 
-import { ExperienceAchievement } from "@/shared/data/experience";
+import {
+  ExperienceAchievement,
+  ExperienceCategory,
+  getMetricPercentage,
+} from "@/shared/data/experience";
 
 interface ExperienceCardProps {
   achievement: ExperienceAchievement;
@@ -10,12 +14,13 @@ const CategoryGraphic = ({
   category,
   metric,
 }: {
-  category: string;
-  metric: string;
+  category: ExperienceCategory;
+  metric?: string;
 }) => {
-  const numericValue = parseFloat(metric.replace(/[^0-9.]/g, "")) || 0;
-  const percentage =
-    numericValue > 0 && numericValue <= 100 ? numericValue : 50;
+  const parsed = getMetricPercentage(metric);
+  // Graphics that encode a value use a neutral fill when there is no number to show.
+  const percentage = parsed ?? 50;
+  const hasMetric = parsed !== null;
 
   switch (category) {
     case "performance":
@@ -43,7 +48,7 @@ const CategoryGraphic = ({
           {Array.from({ length: 30 }).map((_, i) => {
             const x = (i % 6) * 11 + 10;
             const y = Math.floor(i / 6) * 10 + 10;
-            const filled = i < (percentage / 100) * 30;
+            const filled = hasMetric && i < (percentage / 100) * 30;
             return (
               <circle
                 key={i}
@@ -115,15 +120,17 @@ const CategoryGraphic = ({
             strokeWidth="2"
             className="text-black dark:text-white"
           />
-          <rect
-            x="24"
-            y={50 - (percentage / 100) * 38}
-            width="32"
-            height={(percentage / 100) * 38}
-            fill="currentColor"
-            fillOpacity="0.65"
-            className="text-black dark:text-white"
-          />
+          {hasMetric && (
+            <rect
+              x="24"
+              y={50 - (percentage / 100) * 38}
+              width="32"
+              height={(percentage / 100) * 38}
+              fill="currentColor"
+              fillOpacity="0.65"
+              className="text-black dark:text-white"
+            />
+          )}
         </svg>
       );
 
@@ -176,7 +183,8 @@ export function ExperienceCard({ achievement }: ExperienceCardProps) {
   return (
     <div
       className="
-        group relative rounded-xl p-5 overflow-hidden
+        group relative rounded-xl p-5 overflow-hidden h-full
+        flex flex-col
         bg-gradient-to-b from-neutral-900 to-neutral-950
         border border-neutral-800/70
         shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_rgba(0,0,0,0.6)]
@@ -196,8 +204,14 @@ export function ExperienceCard({ achievement }: ExperienceCardProps) {
 
       {/* metric */}
       <div className="mb-3 mt-1">
-        <div className="text-sm font-mono font-bold tracking-[-0.04em] text-neutral-100">
-          {achievement.metric}
+        <div
+          className={
+            achievement.metric
+              ? "text-sm font-mono font-bold tracking-[-0.04em] text-neutral-100"
+              : "text-sm font-mono font-bold tracking-[-0.04em] uppercase text-neutral-300"
+          }
+        >
+          {achievement.metric ?? achievement.label}
         </div>
         <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-400">
           {achievement.title}
@@ -210,7 +224,7 @@ export function ExperienceCard({ achievement }: ExperienceCardProps) {
       </p>
 
       {/* footer */}
-      <div className="border-t border-neutral-800/60 pt-4">
+      <div className="mt-auto border-t border-neutral-800/60 pt-4">
         <div className="text-[8.5px] text-neutral-500">{achievement.role}</div>
       </div>
 

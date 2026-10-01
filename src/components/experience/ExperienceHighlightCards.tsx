@@ -17,20 +17,23 @@ const grouped = Object.values(
           category: item.category,
         };
       }
-      acc[item.company].metrics.push({ title: item.title, metric: item.metric });
-      return acc;
-    },
-    {} as Record<
-      string,
-      {
-        company: string;
-        role: string;
-        website: string;
-        description: string;
-        metrics: { title: string; metric: string }[];
-        category: string;
-      }
-    >
+      acc[item.company].metrics.push({
+          title: item.title,
+          metric: item.metric ?? item.label ?? "",
+        });
+        return acc;
+      },
+      {} as Record<
+        string,
+        {
+          company: string;
+          role: string;
+          website: string;
+          description: string;
+          metrics: { title: string; metric: string }[];
+          category: string;
+        }
+      >
   )
 );
 
@@ -103,7 +106,7 @@ export function ExperienceHighlightCards() {
               </div>
 
               {/* Top metric badge */}
-              {topMetric && (
+              {topMetric?.metric && (
                 <span className="shrink-0 text-xs font-mono font-bold text-black/70 dark:text-white/70 bg-black/5 dark:bg-white/5 border border-black/8 dark:border-white/8 rounded-lg px-2 py-1 leading-none">
                   {topMetric.metric}
                 </span>
@@ -120,6 +123,7 @@ export function ExperienceHighlightCards() {
               {metrics.map(({ title, metric }) => (
                 <span
                   key={title}
+                  aria-hidden={metric ? undefined : true}
                   className="inline-flex items-center gap-1 rounded-md bg-black/[0.04] dark:bg-white/[0.05] border border-black/6 dark:border-white/6 px-2 py-0.5 text-[10px] text-black/55 dark:text-white/50"
                 >
                   <span className="font-semibold font-mono text-black/75 dark:text-white/75">{metric}</span>

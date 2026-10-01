@@ -7,7 +7,13 @@ const companies = Object.values(
   EXPERIENCE_DATA.reduce(
     (acc, item) => {
       if (!acc[item.company]) {
-        acc[item.company] = { company: item.company, website: item.website };
+        acc[item.company] = {
+          company: item.company,
+          website:
+            item.website ||
+            EXPERIENCE_DATA.find((exp) => exp.company === item.company)?.website ||
+            "",
+        };
       }
       return acc;
     },
