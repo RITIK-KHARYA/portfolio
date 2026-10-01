@@ -31,7 +31,7 @@ const FONT_SIZE = 20;
 const OFFSET_Y = 0.3;
 
 const TOP_OPACITY = 0.1;
-const BOTTOM_OPACITY = 0.28;
+const BOTTOM_OPACITY = 0.2;
 
 export function BlogHeroCube({ className }: { className?: string }) {
   const { theme } = useTheme();
@@ -62,9 +62,9 @@ export function BlogHeroCube({ className }: { className?: string }) {
     targetFps: 60,
     speed: { x: 0.0006, y: 0.0011, z: 0.0011 },
     color: isDark ? "rgba(255, 255, 255, 1)" : "rgba(0, 0, 0, 1)",
-    offsetX: 0.5,
+    offsetX: 1,
     offsetY: OFFSET_Y,
-    renderScale: 2.5,
+    renderScale: 3,
     animate: !reduceMotion,
   });
 
