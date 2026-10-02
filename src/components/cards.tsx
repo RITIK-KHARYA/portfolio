@@ -1,5 +1,9 @@
-import { GithubIcon, MoveUpRight } from "lucide-react";
+import { GithubIcon, MoveUpRight, Star } from "lucide-react";
 import { Project } from "@/shared/types";
+
+interface CardsProps extends Project {
+  stars?: number;
+}
 
 export default function Cards({
   name,
@@ -7,7 +11,8 @@ export default function Cards({
   githubLink,
   projectLink,
   status,
-}: Project) {
+  stars,
+}: CardsProps) {
   return (
     <div className="w-full h-48 border rounded-none bg-white dark:bg-neutral-900 border-gray-300 dark:border-0 relative p-5 shadow-sm dark:shadow-md transition hover:shadow-md dark:hover:shadow-neutral-800/20 group">
       {[
@@ -55,16 +60,26 @@ export default function Cards({
           </p>
         </div>
 
-        <div className="flex justify-start">
+        <div className="flex items-center justify-between">
           <a
             href={githubLink}
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
-            aria-label="GitHub Link"
+            aria-label={`${name} source code`}
           >
             <GithubIcon size={16} />
           </a>
+
+          {typeof stars === "number" && (
+            <span
+              className="inline-flex items-center gap-1 text-xs tabular-nums text-gray-500 dark:text-gray-400"
+              aria-label={`${stars} stars`}
+            >
+              <Star size={14} aria-hidden="true" />
+              {stars.toLocaleString()}
+            </span>
+          )}
         </div>
       </div>
     </div>

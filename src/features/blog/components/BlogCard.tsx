@@ -1,88 +1,103 @@
-"use client";
-
 import Link from "next/link";
-import { useMotionValue, motion, useMotionTemplate } from "framer-motion";
 import { BlogPost } from "@/shared/types";
 import { getBlogRoute } from "@/shared/constants/routes";
-import { MouseEvent } from "react";
+import { cn } from "@/lib/utils";
 
 interface BlogCardProps {
   post: BlogPost;
+  /** Set by the keyboard navigator when this card is the current selection. */
+  active?: boolean;
+  /** Highlight this card when it matches the search query */
+  highlight?: boolean;
 }
 
-export function BlogCard({ post }: BlogCardProps) {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
 
-  function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
+const timeFormatter = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+});
+
+const TIME_PATTERN = /T(\d{2}):(\d{2})/;
+
+/**
+ * `new Date("2025-01-15")` is parsed as UTC midnight, which renders as the
+ * previous day for any server behind UTC. Building the date from its parts in
+ * local time keeps the day the author actually wrote on.
+ */
+function parseDate(value: string): Date {
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(value);
+
+  if (!match) return new Date(value);
+
+  const [, year, month, day, hours, minutes] = match;
+  return new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day),
+    Number(hours ?? 0),
+    Number(minutes ?? 0),
+  );
+}
+
+export function BlogCard({
+  post,
+  active = false,
+  highlight = false,
+}: BlogCardProps) {
+  const date = parseDate(post.createdAt);
+  const time = TIME_PATTERN.exec(post.createdAt);
 
   return (
-    <Link href={getBlogRoute(post.slug)}>
-      <motion.div
-        onMouseMove={handleMouseMove}
-        className="
-          group relative rounded-xl p-5 overflow-hidden cursor-pointer
-          bg-neutral-950/80 backdrop-blur-sm
-          border border-neutral-800/70
-          hover:border-neutral-600/50
-          shadow-[inset_0_1px_0_rgba(255,255,255,0.03),0_12px_36px_-12px_rgba(0,0,0,0.8)]
-          hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_48px_-12px_rgba(0,0,0,0.9)]
-          transition-all duration-300
-        "
-      >
-        {/* Dynamic Spotlight Effect */}
-        <motion.div
-          className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
-          style={{
-            background: useMotionTemplate`
-              radial-gradient(
-                450px circle at ${mouseX}px ${mouseY}px,
-                rgba(255, 255, 255, 0.08),
-                transparent 80%
-              )
-            `,
-          }}
-        />
+    <Link
+      href={getBlogRoute(post.slug)}
+      className={cn(
+        "group relative flex items-start gap-4 rounded-none bg-transparent px-6 py-5 transition-colors duration-300 border border-transparent",
+        "focus-visible:outline-none",
+        highlight
+          ? "border-2 border-green-500"
+          : active
+            ? "border-neutral-400 dark:border-neutral-700"
+            : "hover:border-neutral-300 dark:hover:border-neutral-700",
+      )}
+    >
+      {/* Font notes: Using font-mono for technical/code-like aesthetic.
+           Text sizes: title at text-sm (14px), date at text-[11px], time at text-[10px] for hierarchy.
+           Color contrast: black/neutral-100 for title (high contrast), muted neutrals for date/time (secondary info).
+           Tracking: tight for compact, aligned look. Tabular-nums for date alignment. */}
 
-        {/* Top Rim Light */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-50 group-hover:via-white/25 group-hover:opacity-100 transition-all duration-500" />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-y-0 left-0 w-0.5 rounded-full bg-green-500 transition-opacity duration-500",
+          active ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+        )}
+      />
 
-        {/* Date Badge */}
-        <div className="absolute top-4 right-4 z-10">
-          <span className="text-[9px] uppercase tracking-[0.25em] text-neutral-500 font-medium group-hover:text-neutral-300 transition-colors">
-            {new Date(post.createdAt).toLocaleDateString("en-US", {
-              month: "short",
-              year: "numeric",
-            })}
+      <div className="relative z-10 flex shrink-0 flex-col items-start gap-1 text-left">
+        <time
+          dateTime={post.createdAt}
+          className="font-mono text-[11px] tracking-tight text-neutral-500 tabular-nums transition-colors duration-300 group-hover:text-neutral-900 dark:text-gray-500 dark:group-hover:text-neutral-200"
+        >
+          {dateFormatter.format(date)}
+        </time>
+
+        {time && (
+          <span className="font-mono text-[10px] tabular-nums text-neutral-400 dark:text-neutral-600">
+            {timeFormatter.format(date)}
           </span>
-        </div>
+        )}
+      </div>
 
-        {/* Title */}
-        <div className="mb-3 mt-1 pr-16 relative z-10">
-          <div className="text-sm font-mono font-bold tracking-tight text-neutral-200 group-hover:text-white transition-colors line-clamp-2">
-            {post.title}
-          </div>
-        </div>
-
-        {/* Description */}
-        <p className="mb-4 text-[10.5px] leading-relaxed text-neutral-400 group-hover:text-neutral-300 transition-colors line-clamp-3 relative z-10">
-          {post.description}
-        </p>
-
-        {/* Footer */}
-        <div className="border-t border-neutral-800/40 pt-4 flex items-center justify-between relative z-10">
-          <div className="text-[9px] text-neutral-500 uppercase tracking-[0.2em] group-hover:text-neutral-200 transition-all duration-300 flex items-center gap-1">
-            Read Story 
-            <span className="translate-x-0 group-hover:translate-x-1 transition-transform duration-300">→</span>
-          </div>
-          
-          <div className="w-1 h-1 rounded-full bg-neutral-800 group-hover:bg-green-500/50 transition-colors duration-500" />
-        </div>
-      </motion.div>
+      <div className="relative z-10 min-w-0">
+        <h3 className="font-mono text-sm font-semibold tracking-tight text-black transition-colors duration-300 group-hover:text-green-600 group-hover:translate-x-1 dark:text-neutral-100 dark:group-hover:text-green-400">
+          {post.title}
+        </h3>
+      </div>
     </Link>
   );
 }

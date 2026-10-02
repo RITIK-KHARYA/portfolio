@@ -1,6 +1,10 @@
 import { TechStackMarquee, ProjectSwitchTabs } from "@/features/projects";
-import { GitHubService } from "@/features/github";
-import { GitHubContributionsResponse } from "@/shared/types";
+import { FEATURED_PROJECTS } from "@/features/projects/constants/projects.data";
+import { GitHubService, fetchRepoStars, getRepoSlug } from "@/features/github";
+import {
+  GitHubContributionsResponse,
+  GitHubStarsResponse,
+} from "@/shared/types";
 import { NameSection } from "@/components/layout/NameSection";
 import { VerticalDivider } from "@/components/layout/VerticalDivider";
 import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
@@ -19,10 +23,23 @@ async function fetchData(): Promise<GitHubContributionsResponse> {
   }
 }
 
+async function fetchStars(): Promise<GitHubStarsResponse> {
+  const repos = Object.values(FEATURED_PROJECTS)
+    .flat()
+    .map((project) => getRepoSlug(project.githubLink))
+    .filter((repo): repo is string => repo !== null);
+
+  try {
+    return await fetchRepoStars(repos);
+  } catch {
+    return {};
+  }
+}
+
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const data = await fetchData();
+  const [data, stars] = await Promise.all([fetchData(), fetchStars()]);
   const topBlogs = getAllBlogPosts().slice(0, 2);
 
   return (
@@ -54,7 +71,7 @@ export default async function Home() {
                 {/* <ExperienceHighlightCards /> */}
 
               <div className="mt-12">
-                <ProjectSwitchTabs />
+                <ProjectSwitchTabs stars={stars} />
               </div>
 
               {/* NO extra bottom padding */}

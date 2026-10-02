@@ -3,7 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import { ScheduleCallButton } from "@/features/calendar";
-import { SITE_METADATA } from "@/shared/constants/metadata";
+import { SITE_METADATA, getSiteDescription } from "@/shared/constants/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { getPersonSchema } from "@/lib/schemas";
@@ -11,12 +11,14 @@ import { getPersonSchema } from "@/lib/schemas";
 const geist = Geist_Mono({
   subsets: ["latin"],
 });
+const description = getSiteDescription();
+
 export const metadata: Metadata = {
   title: {
     default: SITE_METADATA.title,
     template: `%s | ${SITE_METADATA.title}`,
   },
-  description: SITE_METADATA.description,
+  description,
   metadataBase: new URL(SITE_METADATA.url),
   keywords: [
     "Ritik Kharya",
@@ -52,16 +54,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: SITE_METADATA.title,
-    description: SITE_METADATA.description,
+    description,
     url: SITE_METADATA.url,
     siteName: SITE_METADATA.siteName,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: SITE_METADATA.ogImage,
+        width: SITE_METADATA.ogImageWidth,
+        height: SITE_METADATA.ogImageHeight,
         alt: SITE_METADATA.title,
       },
     ],
@@ -69,16 +71,16 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SITE_METADATA.title,
-    description: SITE_METADATA.description,
+    description,
     creator: SITE_METADATA.twitterHandle,
-    images: ["/og-image.png"],
+    images: [SITE_METADATA.ogImage],
   },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
-  manifest: "/manifest.json",
+  manifest: "/manifest.webmanifest",
   category: "technology",
   alternates: {
     canonical: SITE_METADATA.url,

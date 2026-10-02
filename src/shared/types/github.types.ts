@@ -11,6 +11,9 @@ export interface GitHubContributionsResponse {
   total: number;
 }
 
+/** Star counts keyed by `owner/repo`, the identifier GitHub itself uses. */
+export type GitHubStarsResponse = Record<string, number>;
+
 
 
 

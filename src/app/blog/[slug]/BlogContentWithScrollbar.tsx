@@ -28,10 +28,10 @@ function parseMarkdown(text: string): (string | React.ReactElement)[] {
     parts.push(
       <strong
         key={`bold-${key++}`}
-        className="font-semibold text-black dark:text-white"
+        className="font-mono font-semibold text-black dark:text-white"
       >
         {match[1]}
-      </strong>
+      </strong>,
     );
     lastIndex = match.index + match[0].length;
   }
@@ -49,6 +49,11 @@ function formatBlogContent(content: string): React.ReactElement {
   let currentParagraph: string[] = [];
   let inList = false;
   let listItems: string[] = [];
+  let inCodeBlock = false;
+  let codeBlockContent: string[] = [];
+  let codeBlockLanguage = "";
+  let inDiagram = false;
+  let diagramLines: string[] = [];
   let listKey = 0;
   let elementKey = 0;
 
@@ -60,10 +65,10 @@ function formatBlogContent(content: string): React.ReactElement {
         elements.push(
           <p
             key={`p-${elementKey++}`}
-            className="mb-4 text-sm leading-relaxed text-gray-700 dark:text-gray-300"
+            className="mb-4 font-mono text-sm leading-relaxed text-gray-700 dark:text-gray-300"
           >
             {parsedContent}
-          </p>
+          </p>,
         );
       }
       currentParagraph = [];
@@ -75,22 +80,68 @@ function formatBlogContent(content: string): React.ReactElement {
       elements.push(
         <ul
           key={`ul-${listKey++}`}
-          className="mb-6 ml-6 space-y-3 list-disc text-sm text-gray-700 dark:text-gray-300"
+          className="mb-6 ml-6 space-y-2 list-disc font-mono text-sm text-gray-700 dark:text-gray-300"
         >
           {listItems.map((item, idx) => {
             const cleanItem = item.replace(/^[-*]\s*/, "").trim();
             const parsedContent = parseMarkdown(cleanItem);
             return (
-              <li key={idx} className="leading-relaxed">
+              <li key={idx} className="font-mono leading-relaxed">
                 {parsedContent}
               </li>
             );
           })}
-        </ul>
+        </ul>,
       );
       listItems = [];
     }
     inList = false;
+  };
+
+  const flushCodeBlock = () => {
+    if (codeBlockContent.length > 0) {
+      const code = codeBlockContent.join("\n");
+      const isMermaid = codeBlockLanguage.toLowerCase() === "mermaid";
+
+      elements.push(
+        <div
+          key={`code-${elementKey++}`}
+          className={`my-6 ${isMermaid ? "" : "overflow-x-auto"}`}
+        >
+          {isMermaid ? (
+            <div className="flex justify-center py-4">
+              <pre className="text-center font-mono text-sm bg-gray-50 dark:bg-neutral-900 p-4 rounded border border-neutral-200 dark:border-neutral-800 whitespace-pre-wrap">
+                {code}
+              </pre>
+            </div>
+          ) : (
+            <pre className="font-mono text-sm bg-gray-50 dark:bg-neutral-900 p-4 rounded border border-neutral-200 dark:border-neutral-800 overflow-x-auto">
+              {code}
+            </pre>
+          )}
+        </div>,
+      );
+      codeBlockContent = [];
+      codeBlockLanguage = "";
+    }
+    inCodeBlock = false;
+  };
+
+  const flushDiagram = () => {
+    if (diagramLines.length > 0) {
+      elements.push(
+        <div
+          key={`diagram-${elementKey++}`}
+          className="my-6 flex justify-center"
+        >
+          <pre className="font-mono text-sm text-center whitespace-pre-wrap">
+            {diagramLines.join("\n")}
+          </pre>
+        </div>,
+      );
+      diagramLines = [];
+    }
+    inDiagram = false;
   };
 
   for (let i = 0; i < lines.length; i++) {
@@ -99,20 +150,60 @@ function formatBlogContent(content: string): React.ReactElement {
     if (!line) {
       flushParagraph();
       flushList();
+      flushCodeBlock();
+      flushDiagram();
+      continue;
+    }
+
+    // Check if this line is part of a diagram (ASCII art)
+    const isDiagramLine = /^[\s|v+\-\|>\w/()]+$/.test(line);
+    if (isDiagramLine && !inList && !inCodeBlock) {
+      if (!inDiagram) {
+        flushParagraph();
+        inDiagram = true;
+      }
+      diagramLines.push(line);
+      continue;
+    }
+
+    // If we were in a diagram but this line is not, flush it
+    if (inDiagram) {
+      flushDiagram();
+    }
+
+    // Handle code blocks
+    const codeBlockStartMatch = line.match(/^```(\w*)/);
+    if (codeBlockStartMatch) {
+      flushParagraph();
+      flushList();
+      flushCodeBlock();
+      codeBlockLanguage = codeBlockStartMatch[1];
+      inCodeBlock = true;
+      continue;
+    }
+
+    if (inCodeBlock) {
+      if (line === "```") {
+        flushCodeBlock();
+        continue;
+      }
+      codeBlockContent.push(line);
       continue;
     }
 
     if (line.startsWith("# ")) {
       flushParagraph();
       flushList();
+      flushCodeBlock();
+      flushDiagram();
       const headingText = line.replace(/^#+\s*/, "");
       elements.push(
         <h1
           key={`h1-${elementKey++}`}
-          className="text-3xl font-bold mb-6 mt-8 text-black dark:text-white first:mt-0"
+          className="text-3xl font-mono font-bold mb-6 mt-8 text-black dark:text-white first:mt-0"
         >
           {headingText}
-        </h1>
+        </h1>,
       );
       continue;
     }
@@ -120,14 +211,16 @@ function formatBlogContent(content: string): React.ReactElement {
     if (line.startsWith("## ")) {
       flushParagraph();
       flushList();
+      flushCodeBlock();
+      flushDiagram();
       const headingText = line.replace(/^#+\s*/, "");
       elements.push(
         <h2
           key={`h2-${elementKey++}`}
-          className="text-2xl font-bold mb-4 mt-8 text-black dark:text-white first:mt-0"
+          className="text-2xl font-mono font-bold mb-4 mt-8 text-black dark:text-white first:mt-0"
         >
           {headingText}
-        </h2>
+        </h2>,
       );
       continue;
     }
@@ -135,20 +228,24 @@ function formatBlogContent(content: string): React.ReactElement {
     if (line.startsWith("### ")) {
       flushParagraph();
       flushList();
+      flushCodeBlock();
+      flushDiagram();
       const headingText = line.replace(/^#+\s*/, "");
       elements.push(
         <h3
           key={`h3-${elementKey++}`}
-          className="text-xl font-semibold mb-3 mt-6 text-black dark:text-white first:mt-0"
+          className="text-xl font-mono font-semibold mb-3 mt-6 text-black dark:text-white first:mt-0"
         >
           {headingText}
-        </h3>
+        </h3>,
       );
       continue;
     }
 
     if (line.match(/^[-*]\s+/)) {
       flushParagraph();
+      flushCodeBlock();
+      flushDiagram();
       if (!inList) {
         inList = true;
       }
@@ -157,13 +254,17 @@ function formatBlogContent(content: string): React.ReactElement {
     }
 
     flushList();
+    flushCodeBlock();
+    flushDiagram();
     currentParagraph.push(line);
   }
 
   flushParagraph();
   flushList();
+  flushCodeBlock();
+  flushDiagram();
 
-  return <div className="space-y-4">{elements}</div>;
+  return <div className="space-y-3">{elements}</div>;
 }
 
 const ScrollProgressSetterContext = createContext<
@@ -201,36 +302,39 @@ export function BlogContentWithScrollbar({
           const el = e.currentTarget;
           const progress = el.scrollTop / (el.scrollHeight - el.clientHeight);
           setScrollProgress?.(
-            isNaN(progress) ? 0 : Math.max(0, Math.min(1, progress))
+            isNaN(progress) ? 0 : Math.max(0, Math.min(1, progress)),
           );
         }}
       >
         <main className="pt-4">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold flex gap-x-2 text-black dark:text-white tracking-tight inter-700">
-              <span className="text-black-400 dark:text-green-500">*</span>
+            <h2 className="text-2xl sm:text-3xl font-mono font-bold flex items-baseline gap-x-3 text-black dark:text-white tracking-tight">
+              <span className="text-black/40 dark:text-green-500">*</span>
               {title}
             </h2>
             <Link
               href="/blog"
-              className="flex items-center gap-x-2 text-gray-500 dark:text-gray-400 text-sm hover:text-black dark:hover:text-white transition-colors"
+              className="flex items-center gap-x-2 font-mono text-xs text-gray-500 dark:text-gray-400 tracking-tight hover:text-black dark:hover:text-white transition-colors"
             >
+              <Undo2 size={14} />
               Back
-              <Undo2 size={16} />
             </Link>
           </div>
 
           <div className="mb-6">
-            <span className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-[0.15em]">
-              {new Date(createdAt).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
+            <time
+              dateTime={createdAt}
+              className="font-mono text-xs text-gray-500 dark:text-gray-400 tracking-tight tabular-nums"
+            >
+              {new Intl.DateTimeFormat("en-US", {
+                month: "short",
                 day: "numeric",
-              })}
-            </span>
+                year: "numeric",
+              }).format(new Date(createdAt))}
+            </time>
           </div>
 
-          <article className="prose prose-neutral dark:prose-invert max-w-none">
+          <article className="max-w-none font-mono text-sm leading-relaxed">
             {formatBlogContent(content)}
           </article>
         </main>

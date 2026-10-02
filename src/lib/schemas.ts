@@ -1,4 +1,4 @@
-import { SITE_METADATA } from "@/shared/constants/metadata";
+import { SITE_METADATA, getSiteDescription } from "@/shared/constants/metadata";
 
 export interface PersonSchema {
   "@context": string;
@@ -11,6 +11,7 @@ export interface PersonSchema {
   image?: string;
   gender?: string;
   knowsAbout?: string[];
+  birthDate?: string;
   alumniOf?: {
     "@type": string;
     name: string;
@@ -74,8 +75,9 @@ export function getPersonSchema(): PersonSchema {
     name: SITE_METADATA.author,
     url: SITE_METADATA.url,
     jobTitle: "Software Engineer & Fullstack Developer",
-    description: SITE_METADATA.description,
+    description: getSiteDescription(),
     gender: "Male",
+    birthDate: SITE_METADATA.birthDate,
     knowsAbout: [
       "Software Engineering",
       "Fullstack Development",
@@ -91,10 +93,11 @@ export function getPersonSchema(): PersonSchema {
     },
     sameAs: [
       `https://twitter.com/${SITE_METADATA.twitterHandle.replace("@", "")}`,
-      `https://github.com/${SITE_METADATA.twitterHandle.replace("@", "")}`,
-      "https://linkedin.com/in/ritikkharya",
+      `https://github.com/${SITE_METADATA.githubHandle}`,
+      `https://linkedin.com/in/${SITE_METADATA.linkedinHandle}`,
+      "https://peerlist.io/ritikkharya",
     ],
-    image: `${SITE_METADATA.url}/itsmebitch.jpg`,
+    image: `${SITE_METADATA.url}${SITE_METADATA.ogImage}`,
   };
 }
 
@@ -110,7 +113,7 @@ export function getArticleSchema(
     "@type": "Article",
     headline: title,
     description: description,
-    image: `${SITE_METADATA.url}/og-image.png`,
+    image: `${SITE_METADATA.url}${SITE_METADATA.ogImage}`,
     datePublished: publishedDate,
     dateModified: modifiedDate || publishedDate,
     author: {

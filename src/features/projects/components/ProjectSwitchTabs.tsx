@@ -5,7 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Cards from "@/components/cards";
+import { GitHubStarsResponse } from "@/shared/types";
 import { FEATURED_PROJECTS } from "../constants/projects.data";
+import { getRepoSlug } from "@/features/github";
 import type { ProjectGroup } from "../constants/projects.data";
 
 const GROUPS: ProjectGroup[] = ["My Work", "Client Work", "Open Source"];
@@ -20,7 +22,7 @@ const triggerClassName = `
   transition-colors
 `;
 
-export function ProjectSwitchTabs() {
+export function ProjectSwitchTabs({ stars }: { stars?: GitHubStarsResponse }) {
   return (
     <Tabs defaultValue="My Work" className="w-full">
       {/* Header + Triggers */}
@@ -48,9 +50,17 @@ export function ProjectSwitchTabs() {
           <Card className="border-0 bg-neutral-200 dark:bg-neutral-950">
             <CardContent className="p-0">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {FEATURED_PROJECTS[group].map((project) => (
-                  <Cards key={project.name} {...project} />
-                ))}
+                {FEATURED_PROJECTS[group].map((project) => {
+                  const repo = getRepoSlug(project.githubLink);
+
+                  return (
+                    <Cards
+                      key={project.name}
+                      {...project}
+                      stars={repo ? stars?.[repo] : undefined}
+                    />
+                  );
+                })}
               </div>
 
               <div className="flex justify-end border-t border-gray-300 dark:border-neutral-900">

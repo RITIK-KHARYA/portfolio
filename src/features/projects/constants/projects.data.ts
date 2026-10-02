@@ -6,7 +6,7 @@ export const MY_PROJECTS: Project[] = [
   {
     name: "Shadcncanvas",
     description:
-      "Visual builder for shadcn/ui. Drag components onto an infinite canvas, wire them together with typed edges, validate with Zod, then export production-ready React code or a full project ZIP.",
+      "Drag-and-drop visual builder for shadcn/ui. Wire components on a canvas and export production-ready React.",
     githubLink: "https://github.com/RITIK-KHARYA/shadcncanvas",
     projectLink: "https://shadcncanvas.vercel.app",
     featured: true,
@@ -14,7 +14,7 @@ export const MY_PROJECTS: Project[] = [
   {
     name: "Leafra",
     description:
-      "Retrieval-augmented generation system for PDFs. Upload a document, ask questions in a chat, and get answers grounded in the source using vector search over Pinecone with LangChain, BullMQ workers and streamed responses.",
+      "Chat with your PDFs. RAG pipeline over vector search, with grounded answers.",
     githubLink: "https://github.com/RITIK-KHARYA/leafra",
     projectLink: "https://leafra-eight.vercel.app",
     featured: true,
@@ -22,49 +22,46 @@ export const MY_PROJECTS: Project[] = [
   {
     name: "GoBouncer",
     description:
-      "Self-hosted rate limiting API written in Go and backed by Redis. Sliding window and GCRA algorithms, named policies, multi-dimensional limits (IP, user, route), fail-open behaviour and Prometheus metrics.",
+      "Self-hosted rate limiting API in Go and Redis. Sliding window, GCRA, Prometheus metrics.",
     githubLink: "https://github.com/RITIK-KHARYA/gobouncer",
     featured: true,
   },
   {
     name: "GoBouncer SDK",
     description:
-      "Drop-in Node and Python SDK for GoBouncer. Middleware for Express, Hono, Fastify, Koa, Elysia and Next.js, standard rate limit headers, key helpers and 429 handling with Retry-After.",
+      "Drop-in Node and Python SDK. Middleware for Express, Hono, Fastify, Koa, Elysia.",
     githubLink: "https://github.com/RITIK-KHARYA/gobouncer-package",
     featured: true,
   },
   {
     name: "Dotty",
     description:
-      "ASCII art generator that converts images and video into text art. Go engine with stacked octave noise and per-mode palettes, wrapped in a React frontend.",
+      "Turns images and video into ASCII art. Go engine, React frontend.",
     githubLink: "https://github.com/RITIK-KHARYA/dotty",
   },
   {
     name: "go-code-chunk",
     description:
-      "Go library for semantic code chunking. Parses source into an AST with tree-sitter and splits it into context-rich chunks carrying enclosing scope, siblings and imports, for LLM embeddings and RAG pipelines.",
+      "Semantic code chunking in Go. Tree-sitter AST chunks built for LLM context.",
     githubLink: "https://github.com/RITIK-KHARYA/go-code-chunk",
     status: "in progress",
   },
   {
     name: "Diarycover",
-    description:
-      "A microblogging website which allows you to share your thoughts and connect with people around world",
+    description: "Microblogging site to share thoughts and connect with people.",
     githubLink: "https://github.com/RITIK-KHARYA/diary",
     projectLink: "https://diarycover.vercel.app",
   },
   {
     name: "Plura",
-    description:
-      "Plura creates AI agents to automate tasks and interact consistently across platforms.",
+    description: "AI agents that automate tasks and interact across platforms.",
     githubLink: "https://github.com/ritik-kharya/plura",
     projectLink: "https://Plura.pro",
     status: "contribution",
   },
   {
     name: "Plura Docs",
-    description:
-      "Documentation site and API reference for Plura and its SDKs.",
+    description: "Documentation site and API reference for Plura and its SDKs.",
     githubLink: "https://github.com/plura-ai/docs",
     projectLink: "https://docs.plura.pro",
     status: "contribution",
@@ -75,7 +72,7 @@ export const CLIENT_PROJECTS: Project[] = [
   {
     name: "Youthspire",
     description:
-      "A community platform tailored for young individuals passionate about Web3 and Blockchain technologies.",
+      "Community platform for young builders interested in Web3 and blockchain.",
     githubLink: "https://github.com/ritik-kharya/youthspire",
     projectLink: "https://youthspire.in",
     featured: true,
@@ -86,7 +83,7 @@ export const OPEN_SOURCE_PROJECTS: Project[] = [
   {
     name: "Akash Network Website",
     description:
-      "Contributor to the marketing website of Akash Network, an open source decentralized cloud marketplace. Built with Astro and shipped as pull requests against the upstream repository.",
+      "Contributor to the marketing site of Akash Network, an open source cloud marketplace.",
     githubLink: "https://github.com/akash-network/website",
     projectLink: "https://akash.network",
     status: "contribution",
