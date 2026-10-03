@@ -5,7 +5,7 @@ import { GitHubContributionsResponse } from "@/shared/types";
 import Header from "./Header";
 import { ActivityCubeWrapper } from "./ActivityCubeWrapper";
 import Footer from "@/components/footer";
-import SpotifyEmbed from "../spotifiy/spotifyEmbed";
+
 
 interface RightSidebarProps {
   data: GitHubContributionsResponse;

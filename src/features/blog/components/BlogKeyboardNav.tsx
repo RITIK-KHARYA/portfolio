@@ -130,7 +130,7 @@ export function BlogKeyboardNav({ posts }: BlogKeyboardNavProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentIndex, posts, router, step]);
+  }, [currentIndex, posts, router, step, showSearch]);
 
   if (posts.length === 0) {
     return (

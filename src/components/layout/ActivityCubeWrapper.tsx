@@ -9,7 +9,7 @@ interface ActivityCubeWrapperProps {
   total: number;
 }
 
-export const ActivityCubeWrapper = memo(function ActivityCubeWrapper({ data: _data, total: _total }: ActivityCubeWrapperProps) {
+export const ActivityCubeWrapper = memo(function ActivityCubeWrapper({}: ActivityCubeWrapperProps) {
 
   return (
     <div className="w-full lg:h-[400px] dark:bg-black bg-white rounded-lg overflow-hidden relative transition-colors">

@@ -96,16 +96,6 @@ export function HomeExperienceCard() {
 
 
 export function AnalyticsCard() {
-  const bars = [
-    "bg-blue-500",
-    "bg-orange-400",
-    "bg-cyan-400",
-    "bg-red-400",
-    "bg-purple-400",
-    "bg-orange-500",
-    "bg-blue-400",
-  ];
-
   return (
     <CardShell className="bg-gradient-to-b from-[#1b1e24] to-[#121417]">
       <div className="relative z-10 h-full px-8 py-8 text-white flex flex-col">
