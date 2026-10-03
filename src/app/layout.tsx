@@ -2,7 +2,7 @@ import type React from "react";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import { ScheduleCallButton } from "@/features/calendar";
 import { SITE_METADATA, getSiteDescription } from "@/shared/constants/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
