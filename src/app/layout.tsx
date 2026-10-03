@@ -7,6 +7,7 @@ import { SITE_METADATA, getSiteDescription } from "@/shared/constants/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { getPersonSchema } from "@/lib/schemas";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geist = Geist_Mono({
   subsets: ["latin"],
@@ -119,6 +120,7 @@ export default function RootLayout({
 
           <ScheduleCallButton />
         </ThemeProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
