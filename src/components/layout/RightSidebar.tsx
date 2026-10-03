@@ -1,19 +1,11 @@
 "use client";
 
 import { memo } from "react";
-import { GitHubContributionsResponse } from "@/shared/types";
 import Header from "./Header";
 import { ActivityCubeWrapper } from "./ActivityCubeWrapper";
 import Footer from "@/components/footer";
 
-
-interface RightSidebarProps {
-  data: GitHubContributionsResponse;
-} 
-
-export const RightSidebar = memo(function RightSidebar({
-  data,
-}: RightSidebarProps) {
+export const RightSidebar = memo(function RightSidebar() {
   return (
     <div
       className="
@@ -28,12 +20,8 @@ export const RightSidebar = memo(function RightSidebar({
         <Header />
       </div>
 
-  
-
-      {/* <SpotifyEmbed/> */}
-
       <div className="mt-12 lg:mt-auto">
-        <ActivityCubeWrapper data={data.data} total={data.total} />
+        <ActivityCubeWrapper />
       </div>
 
       {/* Footer behaves like page footer on mobile */}

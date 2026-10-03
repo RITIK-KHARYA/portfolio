@@ -1,5 +1,3 @@
-import { GitHubService } from "@/features/github";
-import { GitHubContributionsResponse } from "@/shared/types";
 import { VerticalDivider } from "@/components/layout/VerticalDivider";
 import { RightSidebar } from "@/components/layout/RightSidebar";
 import { GitHubActivityProvider } from "@/components/layout/GitHubActivityProvider";
@@ -8,16 +6,6 @@ import Link from "next/link";
 import { Undo2 } from "lucide-react";
 import type { Metadata } from "next";
 import { SITE_METADATA } from "@/shared/constants/metadata";
-
-async function fetchData(): Promise<GitHubContributionsResponse> {
-  try {
-    const service = new GitHubService();
-    return await service.getContributions();
-  } catch (error) {
-    console.error("Failed to fetch GitHub data:", error);
-    return { data: { contributions: [] }, total: 0 };
-  }
-}
 
 export const dynamic = 'force-dynamic';
 
@@ -44,7 +32,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Experience() {
-  const data = await fetchData();
   return (
     <GitHubActivityProvider>
       <div className="min-h-screen bg-white dark:bg-neutral-950 text-black dark:text-white transition-colors">
@@ -78,7 +65,7 @@ export default async function Experience() {
 
             {/* Right Section - Fixed */}
             <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(0.5rem,calc((100vw-80rem)/1.7))] w-[360px]">
-              <RightSidebar data={data} />
+              <RightSidebar />
             </aside>
           </div>
         </div>

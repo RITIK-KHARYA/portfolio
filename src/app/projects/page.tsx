@@ -3,8 +3,7 @@ import {
   CLIENT_PROJECTS,
   OPEN_SOURCE_PROJECTS,
 } from "@/features/projects";
-import { GitHubService } from "@/features/github";
-import { GitHubContributionsResponse, Project } from "@/shared/types";
+import { Project } from "@/shared/types";
 import GitHub from "@/components/logos/github";
 import { ArrowUpRight, Undo2 } from "lucide-react";
 import { VerticalDivider } from "@/components/layout/VerticalDivider";
@@ -14,16 +13,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SITE_METADATA } from "@/shared/constants/metadata";
 import { getItemListSchema } from "@/lib/schemas";
-
-async function fetchData(): Promise<GitHubContributionsResponse> {
-  try {
-    const service = new GitHubService();
-    return await service.getContributions();
-  } catch (error) {
-    console.error("Failed to fetch GitHub data:", error);
-    return { data: { contributions: [] }, total: 0 };
-  }
-}
 
 export const dynamic = 'force-dynamic';
 
@@ -50,8 +39,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Projects() {
-  const data = await fetchData();
-
   const projectGroups = [
     { label: "My Work", projects: MY_PROJECTS },
     { label: "Client Work", projects: CLIENT_PROJECTS },
@@ -138,7 +125,7 @@ export default async function Projects() {
 
             {/* Right Section - Fixed */}
             <aside className="hidden lg:block lg:fixed lg:top-10 lg:right-[max(0.5rem,calc((100vw-80rem)/1.7))] w-[360px]">
-              <RightSidebar data={data} />
+              <RightSidebar />
             </aside>
           </div>
         </div>
