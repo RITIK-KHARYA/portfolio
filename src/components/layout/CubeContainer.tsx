@@ -1,15 +1,20 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useAsciiCube } from "@/shared/hooks/useAsciiCube";
 
 export function CubeContainer() {
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  const isDark =
-    theme === "dark" ||
-    (typeof document !== "undefined" &&
-      document.documentElement.classList.contains("dark"));
+  useEffect(() => setMounted(true), []);
+
+  // resolvedTheme already accounts for the "system" setting, and unlike
+  // sniffing the `dark` class off <html> it is not one render behind:
+  // next-themes writes that class in an effect, so a class read during
+  // render is stale and can strand the canvas on the wrong palette.
+  const isDark = mounted && resolvedTheme === "dark";
 
   const canvasRef = useAsciiCube({
     chars: " .:-=+*#%@",

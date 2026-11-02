@@ -1,85 +1,58 @@
 # Ritik Kharya - Portfolio
 
-> Welcome to the open-source repository for my personal portfolio, built with Next.js, React, and modern web technologies. This project highlights my journey as a 19-year-old Fullstack Developer and Software Engineer.
+Hi, I'm Ritik — a 19-year-old Fullstack Developer and Software Engineer. Source for my personal portfolio, built with Next.js, React, and TypeScript.
 
-## 🌟 Live Demo
+Live: [ritikdev.vercel.app](https://ritikdev.vercel.app)
 
-Check out the live website here: [https://ritikdev.vercel.app](https://ritikdev.vercel.app)
+## 🙋 Intro
 
-## 🚀 Key Features
+I build fast, clean, and accessible web apps. This portfolio showcases who I am and what I've built — from personal experiments to production projects.
 
-- **Modern Architecture**: Built using the Next.js App Router for optimized performance and SEO.
-- **Dynamic Theming**: Seamless light and dark mode integration using `next-themes`.
-- **Beautiful UI/UX**: Component-driven design utilizing Tailwind CSS, Framer Motion, and Radix UI for accessible, animated, and interactive interfaces.
-- **Programmatic SEO**: Fully configured sitemap, robots, and semantic metadata optimized for search engine visibility.
-- **Responsive Design**: Tailored layout that looks perfect on all devices, from mobile to desktop.
-- **Clean Codebase**: Strictly typed with TypeScript, modular folder structure (`features`, `components`, `shared`), and built for scalability.
+## 💼 My Work
 
-## 💻 Tech Stack
+I work across the stack: React & Next.js on the frontend, TypeScript everywhere, and Tailwind + Radix UI for the interface. I care about performance, good UX, and maintainable code.
 
-- **Framework**: Next.js 15
-- **Library**: React 18
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Components**: Radix UI
-- **Package Manager**: Bun
+## 🧑‍💻 Personal Projects
 
-## 📂 Project Structure Overview
+- **Portfolio** — this site (Next.js App Router, Framer Motion, Radix UI)
+- **Cal.com embed** — scheduling integrated into the site
+- **Contribution graph** — GitHub activity rendered server-side
 
-For anyone using this repository for inspiration or learning, please refer to the [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) file for a detailed breakdown of the Next.js App Router structure, component architecture, and design patterns used.
+## 🐙 GitHub Projects
 
-## 🛠️ Getting Started
+Active repos and contributions:
 
-To run this project locally, follow these steps:
+- GitHub: [github.com/RITIK-KHARYA](https://github.com/RITIK-KHARYA)
+- Repos: [github.com/RITIK-KHARYA?tab=repositories](https://github.com/RITIK-KHARYA?tab=repositories)
 
-### Prerequisites
+## 🌱 Open Source
 
-Ensure you have [Bun](https://bun.sh/) installed on your machine.
+Contributions, issues, and feature requests are welcome. See the [issues page](https://github.com/RITIK-KHARYA/portfolio/issues). Open an issue first for big changes.
 
-### Installation
+## 📬 Get in Touch
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/RITIK-KHARYA/portfolio.git
-   cd portfolio
-   ```
+- GitHub: [github.com/RITIK-KHARYA](https://github.com/RITIK-KHARYA)
+- Live demo: [ritikdev.vercel.app](https://ritikdev.vercel.app)
 
-2. **Install dependencies:**
-   ```bash
-   bun install
-   ```
+---
 
-3. **Set up environment variables:**
-   Create a `.env.local` file in the root and add any required keys (if applicable). 
-   ```bash
-   cp .env .env.local
-   ```
+## 🛠️ Run Locally
 
-4. **Start the development server:**
-   ```bash
-   bun dev
-   ```
-
-5. **Open your browser:**
-   Navigate to [http://localhost:3000](http://localhost:3000) to see the application running.
-
-## 🧪 Testing
-
-This project uses **Vitest** and **React Testing Library** for component testing.
-
-To run the test suite:
 ```bash
-bun test
+git clone https://github.com/RITIK-KHARYA/portfolio.git && cd portfolio
+bun install
+cp .env .env.local
+bun dev
 ```
 
-## 🤝 Contributing
+Open [http://localhost:3000](http://localhost:3000). See [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) for the architecture.
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/RITIK-KHARYA/portfolio/issues). If you plan to make significant changes, please open an issue first to discuss them.
+**Stack:** Next.js 15 · React 18 · TypeScript · Tailwind CSS · Framer Motion · Radix UI · Bun
 
 ## 📝 License
 
-This project is licensed under the MIT License.
+MIT.
 
 ---
+
 *Designed & Built by [Ritik Kharya](https://ritikdev.vercel.app)*
