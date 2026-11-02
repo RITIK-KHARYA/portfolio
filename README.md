@@ -49,10 +49,5 @@ Open [http://localhost:3000](http://localhost:3000). See [PROJECT_STRUCTURE.md](
 
 **Stack:** Next.js 15 · React 18 · TypeScript · Tailwind CSS · Framer Motion · Radix UI · Bun
 
-## 📝 License
-
-MIT.
-
----
 
 *Designed & Built by [Ritik Kharya](https://ritikdev.vercel.app)*
